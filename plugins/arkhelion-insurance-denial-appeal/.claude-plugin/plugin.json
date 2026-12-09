@@ -3,7 +3,7 @@
   "displayName": "Insurance Denial Page by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.1.0",
-  "description": "Puts the facts of an insurance denial, in your own words, onto one printable page. Every box is optional. It does not argue or advise. Not medical advice.",
+  "description": "Puts the facts of an insurance denial, in your own words, onto one printable page. Every box is optional. For adults 18 and over. It does not argue or advise. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },

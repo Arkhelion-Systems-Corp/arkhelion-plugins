@@ -3,7 +3,7 @@
   "displayName": "Symptom Timeline by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.1.0",
-  "description": "Puts the dates and words you give it onto one printable page, in the order you give them. Every box is optional. Not medical advice.",
+  "description": "Puts the dates and words you give it onto one printable page, in the order you give them. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },

@@ -3,7 +3,7 @@
   "displayName": "Printable Symptom Tracker by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.1.0",
-  "description": "Makes one blank tracker sheet to fill in by hand, with a date column and up to six column names you pick. Every box is optional. Not medical advice.",
+  "description": "Makes one blank tracker sheet to fill in by hand, with a date column and up to six column names you pick. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },

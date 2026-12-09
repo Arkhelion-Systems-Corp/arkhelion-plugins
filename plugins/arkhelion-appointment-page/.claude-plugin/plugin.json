@@ -3,7 +3,7 @@
   "displayName": "Appointment Page by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.1.0",
-  "description": "Puts the words you give it onto one printable page to bring to a doctor appointment. Every box is optional. Not medical advice.",
+  "description": "Puts the words you give it onto one printable page to bring to a doctor appointment. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },

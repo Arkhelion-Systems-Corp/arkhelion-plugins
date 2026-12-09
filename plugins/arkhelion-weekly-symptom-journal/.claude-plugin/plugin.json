@@ -3,7 +3,7 @@
   "displayName": "Weekly Symptom Journal by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.1.0",
-  "description": "Puts the words you give it for each day of a week onto one printable page, with a blank space for any day you leave empty. Every box is optional. Not medical advice.",
+  "description": "Puts the words you give it for each day of a week onto one printable page, with a blank space for any day you leave empty. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },

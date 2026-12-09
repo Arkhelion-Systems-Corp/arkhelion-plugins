@@ -3,7 +3,7 @@
   "displayName": "Accommodation Request Page by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.1.0",
-  "description": "Puts your own words for a work or school accommodation request onto one printable page, with a blank signature line and date line. Every box is optional. Not medical advice.",
+  "description": "Puts your own words for a work or school accommodation request onto one printable page, with a blank signature line and date line. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },
