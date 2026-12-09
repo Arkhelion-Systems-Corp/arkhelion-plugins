@@ -1,0 +1,22 @@
+# Every file allowed in the exported package. tools/check_package.py
+# refuses any file in this folder that is not listed here.
+.claude-plugin/icon.png
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+LICENSE.txt
+PACKAGE_FILES.txt
+README.md
+skills/insurance-denial-appeal/SKILL.md
+skills/insurance-denial-appeal/scripts/fonts/ArkPageMono-Regular.ttf
+skills/insurance-denial-appeal/scripts/fonts/ArkPageSans-Medium.ttf
+skills/insurance-denial-appeal/scripts/fonts/ArkPageSans-Regular.ttf
+skills/insurance-denial-appeal/scripts/fonts/ArkPageSerif-Light.ttf
+skills/insurance-denial-appeal/scripts/fonts/ArkPageSerifDisplay-Light.ttf
+skills/insurance-denial-appeal/scripts/fonts/OFL.txt
+skills/insurance-denial-appeal/scripts/make_page.py
+skills/insurance-denial-appeal/scripts/onepage.py
+tests/fixtures/empty.json
+tests/fixtures/normal.json
+tests/pagecheck.py
+tests/test_insurance_denial_appeal.py
+tools/check_package.py

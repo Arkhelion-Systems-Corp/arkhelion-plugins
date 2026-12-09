@@ -1,0 +1,22 @@
+# Every file allowed in the exported package. tools/check_package.py
+# refuses any file in this folder that is not listed here.
+.claude-plugin/icon.png
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+LICENSE.txt
+PACKAGE_FILES.txt
+README.md
+skills/symptom-timeline/SKILL.md
+skills/symptom-timeline/scripts/fonts/ArkPageMono-Regular.ttf
+skills/symptom-timeline/scripts/fonts/ArkPageSans-Medium.ttf
+skills/symptom-timeline/scripts/fonts/ArkPageSans-Regular.ttf
+skills/symptom-timeline/scripts/fonts/ArkPageSerif-Light.ttf
+skills/symptom-timeline/scripts/fonts/ArkPageSerifDisplay-Light.ttf
+skills/symptom-timeline/scripts/fonts/OFL.txt
+skills/symptom-timeline/scripts/make_page.py
+skills/symptom-timeline/scripts/onepage.py
+tests/fixtures/empty.json
+tests/fixtures/normal.json
+tests/pagecheck.py
+tests/test_symptom_timeline.py
+tools/check_package.py

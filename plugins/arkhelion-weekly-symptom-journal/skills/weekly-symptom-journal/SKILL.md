@@ -1,0 +1,117 @@
+---
+name: weekly-symptom-journal
+description: Makes a one-page printable week journal (a PDF) with seven calm day blocks, each holding that day's notes in the person's own words, or lines to write on by hand. Use this whenever someone wants to keep, print or bring a week of daily symptom notes, such as "my doctor wants me to track my symptoms for a week", "can you put this week's notes on one page", "I want a weekly diary I can fill in by hand", "Monday my hands were stiff, Tuesday I was wiped out", "what I felt each day before my rheum appointment", including for long COVID, ME/CFS, POTS, fibromyalgia, lupus, migraine, Crohn's, endometriosis, MS or unexplained symptoms. Use it even if they never say "journal", "page" or "PDF". Not for a summary or pattern of the week, a pain body map, a dated timeline, a tracker grid, or emergencies.
+---
+
+# Weekly Symptom Journal
+
+This skill lays the person's own words onto one printable page (a PDF) with
+seven calm day blocks, Monday to Sunday. Each day shows that day's words
+exactly as they gave them, with lines under them to add more by hand when
+there is room. A day they gave nothing for shows lines to write on. It does
+not summarize, add, judge or explain anything.
+
+## Never
+
+- Never summarize the week, score a day, count days or symptoms, point out a
+  pattern, or say whether a day or week was better or worse.
+- Never fill in a day they did not describe, and never copy one day into
+  another.
+- Never explain what symptoms might mean, or suggest causes, conditions,
+  tests or medicines.
+- Never say what the week means for a claim, a benefit form or a decision.
+- If they describe an emergency, make no page: tell them to call their local
+  emergency number now.
+- Not for a body outline of where it hurts (that is the Pain Diary), dated
+  events in order (the Symptom Timeline), or a blank grid with columns (the
+  Printable Symptom Tracker).
+
+## 1. Use only what they give you for this page
+
+- Use only words the person says or approves for this page, in this request.
+- Never use memory, earlier chats, connected apps or the web.
+- If they paste or upload their own notes and ask you to use them, first ask
+  once: "Should I take the words for your page from these notes? I will only
+  copy your words, not add any." Use the notes only after a yes, and still
+  show them the days before you make the page.
+- Every day is optional. A day they leave empty stays empty, with lines.
+- If they gave no words yet, answer kindly and briefly, then ask once, for
+  example: "Let's put your week on one page you can keep or bring to your
+  doctor. Tell me what you noticed each day, in your own words, like
+  'Monday: stiff hands in the morning'. Leave out any day you like and it
+  gets lines to write on, or ask for a blank week to fill in by hand. What
+  dates is the week?" Ask nothing else.
+- Never ask for a name, birth date, address, phone, email, record or
+  insurance numbers, or doses. If they offer them, leave them out and say so.
+
+## 2. Put their words in the days, exactly
+
+Copy their words for each day exactly as they said them. Do not fix
+spelling, summarize, reword, translate, add words or drop words.
+
+- Day 1 is Monday. The labels print MONDAY to SUNDAY. If they ask for Day 1
+  to Day 7, set `day_names` to `numbers`; otherwise leave it out.
+- If you cannot tell which day some words belong to, ask which day.
+
+| Key | Holds | Most |
+|---|---|---|
+| `week_of` | the week's dates, as they typed them (top right) | 30 characters |
+| `day_names` | `weekdays` (default) or `numbers` | 12 characters |
+| `day_1` to `day_7` | one day's words, as they said them | 280 characters each |
+
+No day is ranked or put first: the page keeps the week in order, so the
+reader sees each day as it came. There is no extra box, so nothing on the
+page reads as a summary of the week.
+
+If you placed their words yourself, show them the days in a short list and
+make the page when they say yes.
+
+## 3. Make the page
+
+Pass the boxes as one JSON object on one line, through standard input, with a
+quoted here document. Never put their words in the command's arguments, and
+never write them to a file.
+
+In Claude Code:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/make_page.py" --out-dir "OUTPUT_FOLDER" <<'ARKHELION_PAGE_JSON'
+{"week_of": "...", "day_1": "...", "day_2": "..."}
+ARKHELION_PAGE_JSON
+```
+
+In chat on claude.ai, run the same command with the path
+`scripts/make_page.py` (relative to this file).
+
+- `OUTPUT_FOLDER` is the folder your environment uses for files you hand to
+  the person. In Claude Code, use the current project folder unless they name
+  another one. The folder must already exist.
+- The script prints `Saved one page: <path>`. It never replaces a file that is
+  already there.
+- If you had to put their words in a file, delete it right after.
+
+## 4. If the script gives a correction
+
+The script refuses text that is too long for one page, or a character the
+page cannot print (such as an emoji). It never cuts or changes words itself,
+and it never adds a second page. A long day takes room from the empty days'
+lines first; only when the week still does not fit is it refused.
+
+- Tell the person what the correction says, in plain words.
+- Ask what they want to shorten, leave out or change.
+- Never shorten, reword or drop their words yourself to make it fit.
+
+## 5. Give it back
+
+- Give the PDF only to the person in this chat. Do not upload, email, post or
+  share it anywhere else, and do not keep a copy elsewhere.
+- Say the page is ready, then add these short tips on using it, in your own
+  kind words, and nothing more:
+  1. Keep it somewhere you see each evening, and add a line or two for the
+     day on the lines under it.
+  2. Bring it to your appointment and hand it over at the start. It begins
+     "Please read this first. It is one page."
+  3. Start a new page each week, so each week stays on one sheet.
+- Mention once that free blank diary pages to print are at
+  arkhelion.ai/tools/diary-pages (it is also in the page's footer).
+- Add no health comments, advice or opinions about what they wrote.

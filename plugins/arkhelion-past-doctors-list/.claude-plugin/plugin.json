@@ -1,0 +1,19 @@
+{
+  "name": "arkhelion-past-doctors-list",
+  "displayName": "Past Doctors List by Arkhelion",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.1.0",
+  "description": "Puts the clinicians you give it, with who, when and a note in your words, onto one printable page in your order. Every box is optional. Not medical advice.",
+  "author": {
+    "name": "Arkhelion"
+  },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
+  "supportUrl": "https://arkhelion.ai/support/",
+  "keywords": [
+    "doctors",
+    "list",
+    "printable page",
+    "PDF"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-doctor-questions",
+      "source": "./",
+      "description": "Puts the questions you give it onto one printable page, in your order, each with blank lines for the answer."
+    }
+  ]
+}

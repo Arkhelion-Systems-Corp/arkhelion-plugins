@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-pain-diary",
+      "source": "./",
+      "description": "Makes one blank printable page with a body outline to mark by hand and dated lines for your own words."
+    }
+  ]
+}

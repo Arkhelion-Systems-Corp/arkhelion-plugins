@@ -1,0 +1,59 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-accommodation-letter",
+      "source": "./plugins/arkhelion-accommodation-letter",
+      "description": "Puts your own words for a work or school accommodation request onto one printable page, with a blank signature line and date line."
+    },
+    {
+      "name": "arkhelion-appointment-page",
+      "source": "./plugins/arkhelion-appointment-page",
+      "description": "Puts the words you give it onto one printable page to bring to a doctor appointment."
+    },
+    {
+      "name": "arkhelion-doctor-questions",
+      "source": "./plugins/arkhelion-doctor-questions",
+      "description": "Puts the questions you give it onto one printable page, in your order, each with blank lines for the answer."
+    },
+    {
+      "name": "arkhelion-emergency-card",
+      "source": "./plugins/arkhelion-emergency-card",
+      "description": "Puts a few lines you give it on a cut out 3 by 5 inch card, with blank lines for an emergency contact you write by hand."
+    },
+    {
+      "name": "arkhelion-insurance-denial-appeal",
+      "source": "./plugins/arkhelion-insurance-denial-appeal",
+      "description": "Puts the facts of an insurance denial, in your words, onto one printable page."
+    },
+    {
+      "name": "arkhelion-pain-diary",
+      "source": "./plugins/arkhelion-pain-diary",
+      "description": "Makes one blank printable page with a body outline to mark by hand and dated lines for your own words."
+    },
+    {
+      "name": "arkhelion-past-doctors-list",
+      "source": "./plugins/arkhelion-past-doctors-list",
+      "description": "Puts the clinicians you give it, with who, when and a note, onto one printable page in your order."
+    },
+    {
+      "name": "arkhelion-printable-symptom-tracker",
+      "source": "./plugins/arkhelion-printable-symptom-tracker",
+      "description": "Makes one blank tracker sheet to fill in by hand, with a date column and up to six column names you pick."
+    },
+    {
+      "name": "arkhelion-symptom-timeline",
+      "source": "./plugins/arkhelion-symptom-timeline",
+      "description": "Puts the dates and words you give it onto one printable page, in the order you give them."
+    },
+    {
+      "name": "arkhelion-weekly-symptom-journal",
+      "source": "./plugins/arkhelion-weekly-symptom-journal",
+      "description": "Puts the words you give it for each day of a week onto one printable page, with a blank space for any day you leave empty."
+    }
+  ]
+}

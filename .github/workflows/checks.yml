@@ -1,0 +1,31 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package check and tests for every plugin
+        run: |
+          set -eu
+          fail=0
+          for d in plugins/*/; do
+            n=$(basename "$d")
+            python3 -I "$d/tools/check_package.py" || fail=1
+            for t in "$d"/tests/test_*.py; do
+              python3 -I "$t" || fail=1
+            done
+            echo "done $n"
+          done
+          exit $fail

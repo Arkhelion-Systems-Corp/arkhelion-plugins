@@ -1,0 +1,50 @@
+name: Bug
+description: A plugin did something wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Never paste health details, names or other
+        private facts. Use made up words to show the problem.
+        For a security problem, use the Security tab instead.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Which plugin?
+      options:
+        - Accommodation Request Page
+        - Appointment Page
+        - Doctor Questions Page
+        - Emergency Card
+        - Insurance Denial Page
+        - Pain Diary Page
+        - Past Doctors List
+        - Printable Symptom Tracker
+        - Symptom Timeline
+        - Weekly Symptom Journal
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you use it?
+      options:
+        - Claude Code
+        - claude.ai
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: I left out all private and health details.
+          required: true

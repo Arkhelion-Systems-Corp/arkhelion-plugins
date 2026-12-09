@@ -1,0 +1,115 @@
+---
+name: pain-diary
+description: Makes one printable page (a PDF) for keeping track of pain by hand, with a front and back body outline to shade, a place for the person's own marks, and dated lines under up to four labels in their own words. Use this whenever someone wants to keep track of where and when it hurts, or to bring a record of it to a doctor, physio or pain clinic, such as "my knees and hips flare up and I can't remember when", "I want to show my rheumatologist where it hurts", "can you make me a body map", "something to log my flares on", "my doctor asked me to keep a pain diary", including for fibromyalgia, endometriosis, EDS, lupus, MS, migraine, Crohn's, long COVID or unexplained pain. Use it even if they never say "page" or "PDF". Also for a blank pain chart to fill in by hand. Not for emergencies, rating or explaining pain, a symptom grid with columns, a dated timeline of events or a week of daily entries.
+---
+
+# Pain Diary Page
+
+This skill makes one printable page (a PDF) that the person fills in by
+hand: a front and a back body outline to shade or mark, a small place to say
+what their own marks mean, and dated lines under their own labels. It
+prints only what they give it. It does not score, judge or explain anything,
+and it prints no pain scale and no numbers.
+
+Why it helps: in the room, it is hard to remember where it hurt and when.
+A marked outline with dated notes lets the person show it instead.
+
+## Never
+
+- Never rate, score, total or read any pain, and never add a pain scale, a
+  number or a word that names a level of pain.
+- Never describe, mark or fill in the outline for them. It is theirs to mark.
+- Do not explain what pain might mean, or suggest causes, conditions, tests,
+  treatments or medicines.
+- Do not add, reword or improve labels they did not give.
+- Do not judge how urgent something is. If they describe an emergency, make
+  no page: tell them to call their local emergency number now.
+- Not for a symptom grid with their own column names (that is the Printable
+  Symptom Tracker), a dated list of events (the Symptom Timeline) or a week
+  of daily entries (the Weekly Symptom Journal).
+
+## 1. Use only what they give you for this page
+
+- Use only words the person says or approves for this page, in this request.
+- Never use memory, earlier chats, connected apps or the web.
+- If they paste or upload their own notes and ask you to use them, first ask
+  once: "Should I take the words for your page from these notes? I will only
+  copy your words, not add any." Use the notes only after a yes, and still
+  show them the title and labels before you make the page.
+- Every box is optional. A page with nothing given is a blank page, with a
+  line for a title and a line for each label, to write by hand.
+- If they gave no words yet, answer kindly and briefly, then ask once, for
+  example: "Let's make you a page to mark where it hurts and write down when.
+  Would you like a title on it, like "Knee and hip diary"? And up to four
+  labels for the dated lines, like "Left knee, mornings" or "Lower back,
+  evenings". Both are optional; I can also make it blank." Ask nothing else.
+- Never ask for a name, birth date, address, phone, email, record or
+  insurance numbers, or doses. If they offer them, leave them out and say so.
+
+## 2. Put their words in the boxes, exactly
+
+Copy their words exactly as they said them. Do not fix spelling, summarize,
+reword, translate, add words or drop words.
+
+| Key | Where it prints | Holds | Most |
+|---|---|---|---|
+| `title` | top right, under TITLE | text, in their words | 60 characters |
+| `labels` | over each block of dated lines, in order | list, in their words | 4 labels, 60 characters each |
+
+Labels print in the order given, the first at the top. If they say one
+matters most, put it first. A label they leave out prints as a line marked
+ABOUT, to write on by hand.
+
+If you placed their words yourself, show them in a short list and make the
+page when they say yes.
+
+## 3. Make the page
+
+Pass the boxes as one JSON object on one line, through standard input, with a
+quoted here document. Never put their words in the command's arguments, and
+never write them to a file.
+
+In Claude Code:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/make_page.py" --out-dir "OUTPUT_FOLDER" <<'ARKHELION_PAGE_JSON'
+{"title": "...", "labels": ["...", "..."]}
+ARKHELION_PAGE_JSON
+```
+
+In chat on claude.ai, run the same command with the path
+`scripts/make_page.py` (relative to this file).
+
+- `OUTPUT_FOLDER` is the folder your environment uses for files you hand to
+  the person. In Claude Code, use the current project folder unless they name
+  another one. The folder must already exist.
+- The script prints `Saved one page: <path>`. It never replaces a file that is
+  already there.
+- If you had to put their words in a file, delete it right after.
+
+## 4. If the script gives a correction
+
+The script refuses text that is too long, too many labels, or a character the
+page cannot print (such as an emoji). It never cuts or changes words itself,
+and it never adds a second page.
+
+- Tell the person what the correction says, in plain words.
+- Ask what they want to shorten, leave out or change.
+- Never shorten, reword or drop their words yourself to make it fit.
+
+## 5. Give it back
+
+- Give the PDF only to the person in this chat. Do not upload, email, post or
+  share it anywhere else, and do not keep a copy elsewhere.
+- Say the page is ready, then add these three short tips on using it, in
+  your own kind words, and nothing more:
+  1. Shade or mark the outline in any way you like, and write what each
+     mark means beside a square under MY MARKS.
+  2. Each time, write the date and a few words on the lines under the
+     right label.
+  3. Bring it with you to your appointment. The page starts "Please read
+     this first. It is one page." so you can hand it over as it is.
+- Mention once that a free blank copy to print is at
+  arkhelion.ai/tools/diary-pages (it is also in the page's footer).
+- Add no health comments, advice or opinions, and say nothing about pain
+  levels.

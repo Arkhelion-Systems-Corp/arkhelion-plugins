@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-accommodation-letter",
+      "source": "./",
+      "description": "Puts your own words for a work or school accommodation request onto one printable page, with a blank signature line and date line."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-past-doctors-list",
+      "source": "./",
+      "description": "Puts the clinicians you give it, with who, when and a note, onto one printable page in your order."
+    }
+  ]
+}

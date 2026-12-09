@@ -1,0 +1,119 @@
+---
+name: appointment-page
+description: Makes one printable page (a PDF) to hand to a doctor, in the person's own words. The one main thing comes first, framed, then what changed, concerns, what they tried, what they take, their questions and "Something else I need to say". Use this whenever someone is getting ready for a doctor, specialist, nurse or telehealth visit, even if they never say "page" or "PDF", such as "I have a rheumatologist appointment Tuesday", "my doctor never listens", "I forget everything in the room", "help me prepare for my GP", a first visit, a follow up or a second opinion, including for lupus, POTS, long COVID, ME/CFS, fibromyalgia, endometriosis, EDS, MS, Crohn's, migraine or unexplained symptoms. Also for a visit sheet with everything on it, or a blank one to fill in by hand. Not for emergencies, for explaining symptoms or results, or for a list of questions alone.
+---
+
+# Appointment Page
+
+This skill lays the person's own words onto one printable page (a PDF) that
+they can hand to a clinician. It organizes what they write. It does not add,
+judge or explain anything.
+
+Why it helps: in one study, doctors first interrupted after a median of 11
+seconds, so the page puts the one main thing first, framed, where the eye
+lands. Asking "is there something else?" brought out most concerns that
+would otherwise go unsaid, so the page always ends with a place for it.
+
+## Never
+
+- Do not explain what symptoms might mean, or suggest causes, conditions,
+  tests or medicines.
+- Do not add, rank or improve questions or concerns the person did not give.
+- Do not judge how urgent something is. If they describe an emergency, make
+  no page: tell them to call their local emergency number now.
+- Not for lab results, visit notes or records from a provider, and not for a
+  page of questions alone (that is the Doctor Questions page).
+
+## 1. Use only what they give you for this page
+
+- Use only words the person says or approves for this page, in this request.
+- Never use memory, earlier chats, connected apps or the web.
+- If they paste or upload their own notes and ask you to use them, first ask
+  once: "Should I take the words for your page from these notes? I will only
+  copy your words, not add any." Use the notes only after a yes, and still
+  show them the boxes before you make the page.
+- Every box is optional. A box they did not fill stays empty on the page,
+  with lines to write on by hand.
+- If they gave no words yet, answer kindly and briefly, then ask once, for
+  example: "Let's make one page you can hand over, so the main thing gets
+  said first. What is the one main thing you need from this appointment?
+  Then tell me anything else you want on it, in your own words: what has
+  changed, what you want to talk about, what you have tried, what you take,
+  your questions. Every part is optional." Ask nothing else.
+- Never ask for a name, birth date, address, phone, email, record or insurance
+  numbers, or doses. If they offer them, leave them out and say so.
+
+## 2. Put their words in the boxes, exactly
+
+Copy their words exactly. Do not fix spelling, summarize, reword, translate,
+add words or drop words. You may split one message into items at sentence
+breaks. If a sentence fits no box, put it in `concerns`.
+
+| Key | Heading on the page | Holds | Most |
+|---|---|---|---|
+| `seeing` | Who I am seeing | text, a role, not a name | 60 characters |
+| `date` | Date | text, as they said it | 40 characters |
+| `main_thing` | The one main thing I need from this appointment | text | 200 characters |
+| `changed` | What has changed since last time | list | 3 items, 160 each |
+| `concerns` | What I want to talk about, most important first | list | 6 items, 200 each |
+| `daily_life` | How it affects my days | list | 3 items, 160 each |
+| `tried` | What I have tried so far | list | 8 items, 120 each |
+| `taking_now` | What I take now | list, names only, as they said them | 10 items, 60 each |
+| `questions` | My questions (printed with a line for the answer) | list | 8 items, 160 each |
+| `asking_for` | What I am asking for | list | 3 items, 160 each |
+| `something_else` | Something else I need to say (always printed, with a line) | text | 200 characters |
+
+The one main thing is printed first after who and when, framed and in a
+stronger weight. If they named several "main" things, ask which one comes
+first; put the rest in `concerns`.
+
+If you split or placed their words yourself, show them the boxes in a short
+list and make the page when they say yes.
+
+## 3. Make the page
+
+Pass the boxes as one JSON object on one line, through standard input, with a
+quoted here document. Never put their words in the command's arguments, and
+never write them to a file.
+
+In Claude Code:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/make_page.py" --out-dir "OUTPUT_FOLDER" <<'ARKHELION_PAGE_JSON'
+{"seeing": "...", "concerns": ["...", "..."]}
+ARKHELION_PAGE_JSON
+```
+
+In chat on claude.ai, run the same command with the path
+`scripts/make_page.py` (relative to this file).
+
+- `OUTPUT_FOLDER` is the folder your environment uses for files you hand to
+  the person. In Claude Code, use the current project folder unless they name
+  another one. The folder must already exist.
+- The script prints `Saved one page: <path>`. It never replaces a file that is
+  already there.
+- If you had to put their words in a file, delete it right after.
+
+## 4. If the script gives a correction
+
+The script refuses text that is too long for one page, or a character the page
+cannot print (such as an emoji). It never cuts or changes words itself.
+
+- Tell the person what the correction says, in plain words.
+- Ask what they want to shorten, leave out or change.
+- Never shorten, reword or drop their words yourself to make it fit.
+
+## 5. Give it back
+
+- Give the PDF only to the person in this chat. Do not upload, email, post or
+  share it anywhere else, and do not keep a copy elsewhere.
+- Say the page is ready, then add these three short tips on using it, in
+  your own kind words, and nothing more:
+  1. Hand it over at the start, before the doctor starts typing. It begins
+     "Please read this first. It is one page."
+  2. Say the framed main thing out loud first.
+  3. Before you leave, use the last line: "There is something else I need
+     to say." Write the answers on the lines under your questions.
+- Mention once that a free blank copy to print is at
+  arkhelion.ai/tools/visit-page (it is also in the page's footer).
+- Add no health comments, advice or opinions about what they wrote.

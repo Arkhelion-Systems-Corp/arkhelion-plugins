@@ -1,0 +1,19 @@
+{
+  "name": "arkhelion-doctor-questions",
+  "displayName": "Doctor Questions Page by Arkhelion",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.1.0",
+  "description": "Puts the questions you give it onto one printable page, in your order, each with blank lines to write the answer. Every box is optional. Not medical advice.",
+  "author": {
+    "name": "Arkhelion"
+  },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
+  "supportUrl": "https://arkhelion.ai/support/",
+  "keywords": [
+    "questions",
+    "printable page",
+    "PDF",
+    "visit"
+  ]
+}

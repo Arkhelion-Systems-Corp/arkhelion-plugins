@@ -1,0 +1,22 @@
+# Every file allowed in the exported package. tools/check_package.py
+# refuses any file in this folder that is not listed here.
+.claude-plugin/icon.png
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+LICENSE.txt
+PACKAGE_FILES.txt
+README.md
+skills/pain-diary/SKILL.md
+skills/pain-diary/scripts/fonts/ArkPageMono-Regular.ttf
+skills/pain-diary/scripts/fonts/ArkPageSans-Medium.ttf
+skills/pain-diary/scripts/fonts/ArkPageSans-Regular.ttf
+skills/pain-diary/scripts/fonts/ArkPageSerif-Light.ttf
+skills/pain-diary/scripts/fonts/ArkPageSerifDisplay-Light.ttf
+skills/pain-diary/scripts/fonts/OFL.txt
+skills/pain-diary/scripts/make_page.py
+skills/pain-diary/scripts/onepage.py
+tests/fixtures/empty.json
+tests/fixtures/normal.json
+tests/pagecheck.py
+tests/test_pain_diary.py
+tools/check_package.py

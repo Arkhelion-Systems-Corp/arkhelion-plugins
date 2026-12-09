@@ -1,0 +1,106 @@
+---
+name: emergency-card
+description: Makes a one-page printable PDF with the same 3 by 5 inch emergency card twice, to cut out for a wallet and a bag, holding up to six short lines in the person's own words and blank lines to write an emergency contact by hand. Use this whenever someone wants something to carry in case they faint, collapse or cannot speak, such as "I want a card in my wallet in case I pass out", "something paramedics can read", "an ICE card", "a medical info card for my bag", "people think I'm drunk when I flare", "a blank card I can fill in by hand", including for POTS, MS, EDS, lupus, long COVID, ME/CFS, migraine, Crohn's or unexplained fainting. Use it even if they never say "card", "page" or "PDF". Not for an emergency happening now, a medical ID bracelet, a page for a doctor visit or a list of medicines and doses.
+---
+
+# Emergency Card
+
+This skill puts the person's own short lines on one printable page (a PDF).
+The page holds the same card twice, each exactly 3 by 5 inches inside a
+dashed cut line: one to keep in a wallet, one in a bag. Each card ends with
+an "Emergency contact" label and blank name and phone lines, written by
+hand. It does not suggest, judge or explain anything.
+
+## Never
+
+- Never suggest what to put on the card, and never add words, lines or
+  instructions for anyone that the person did not give.
+- Never explain symptoms, suggest causes, conditions, tests or medicines, or
+  say what to do in a crisis. No first aid, no steps.
+- Never ask for a phone number and never type one. Never ask for an address,
+  birth date, or ID, insurance or record numbers. If they offer a number,
+  leave it off and tell them to write it by hand on the printed card.
+- Never use memory, earlier chats, connected apps or the web.
+- If they describe an emergency happening now, make no card. Tell them to
+  call their local emergency number now, and say nothing else about it.
+
+## 1. Use only what they give you for this page
+
+- Use only words the person says or approves for this page, in this request.
+- If they paste or upload their own notes and ask you to use them, first ask
+  once: "Should I take the words for your card from these notes? I will only
+  copy your words, not add any." Use the notes only after a yes, and still
+  show them the lines before you make the card.
+- Every box is optional. A card with no lines is a card with blank lines to
+  fill in by hand.
+- If they gave no lines yet, answer kindly and briefly, then ask once, for
+  example: "Let's make a card you can carry, so someone can read what you
+  need if you cannot say it. Tell me up to six short lines, in your own
+  words, most important first. You will write your emergency contact on it
+  by hand. If you want a blank card to fill in yourself, just say so." Ask
+  nothing else.
+
+## 2. Put their words in the lines, exactly
+
+Copy each line exactly as they said it. Do not fix spelling, summarize,
+reword, translate, add words or drop words. Keep the lines in the order they
+gave them.
+
+| Key | Holds | Most |
+|---|---|---|
+| `lines` | a list of short texts, in their words | 6 lines of 60 characters |
+
+The first line prints in a slightly stronger weight, because it is the one
+read first. If they say one line matters most, put it first. Do not reorder
+their lines yourself.
+
+If you split or placed their words yourself, show them the lines in a short
+list and make the card when they say yes.
+
+## 3. Make the page
+
+Pass the lines as one JSON object on one line, through standard input, with a
+quoted here document. Never put their words in the command's arguments, and
+never write them to a file.
+
+In Claude Code:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/make_page.py" --out-dir "OUTPUT_FOLDER" <<'ARKHELION_PAGE_JSON'
+{"lines": ["...", "..."]}
+ARKHELION_PAGE_JSON
+```
+
+In chat on claude.ai, run the same command with the path
+`scripts/make_page.py` (relative to this file).
+
+- `OUTPUT_FOLDER` is the folder your environment uses for files you hand to
+  the person. In Claude Code, use the current project folder unless they name
+  another one. The folder must already exist.
+- The script prints `Saved one page: <path>`. It never replaces a file that is
+  already there.
+- If you had to put their words in a file, delete it right after.
+
+## 4. If the script gives a correction
+
+The script refuses lines that are too long, too many lines, a character the
+page cannot print (such as an emoji), a typed phone number, and words that do
+not fit the card at 12 point. It never cuts, changes or shrinks words, and it
+never adds a second page.
+
+- Tell the person what the correction says, in plain words.
+- Ask what they want to shorten, leave out or change.
+- Never shorten, reword or drop their words yourself to make it fit.
+
+## 5. Give it back
+
+- Give the PDF only to the person in this chat. Do not upload, email, post or
+  share it anywhere else, and do not keep a copy elsewhere.
+- Say the card is ready, then add these short tips on using it, in your own
+  kind words, and nothing more:
+  1. Write the contact's name and phone on both cards, by hand, in pen.
+  2. Print at actual size (100%), then cut along the dashed lines.
+  3. Keep one card in your wallet and one in your bag. Let your contact know
+     they are on it.
+  4. Make a new card when anything on it changes.
+- Add no health comments, advice or opinions about what they wrote.

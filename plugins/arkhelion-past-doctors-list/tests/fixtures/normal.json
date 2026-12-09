@@ -1,0 +1,11 @@
+{
+  "rows": [
+    {"who": "my first doctor", "when": "spring 2019?", "note": "Said it was probably stress."},
+    {"who": "Dr Sample", "when": "03/2021", "note": "Ordered blood tests. I did not hear back."},
+    {"who": "a physical therapist", "when": "Sometime in 2018", "note": "Helped a little, then stopped."},
+    {"who": "the eye clinic", "when": "Last January", "note": ""},
+    {"who": "", "when": "", "note": "A note with no name or date."},
+    {"who": "A name only", "when": "", "note": ""}
+  ],
+  "something_else": "I have seen six people in five years and still do not have a plan."
+}

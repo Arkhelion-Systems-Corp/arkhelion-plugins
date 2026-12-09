@@ -1,0 +1,22 @@
+name: Plugin idea
+description: A page you wish Claude could make for you.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Never paste health details, names or other
+        private facts.
+  - type: textarea
+    id: page
+    attributes:
+      label: What page would help you, and when would you use it?
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: I left out all private and health details.
+          required: true

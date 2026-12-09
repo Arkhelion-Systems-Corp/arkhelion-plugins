@@ -1,0 +1,22 @@
+# Every file allowed in the exported package. tools/check_package.py
+# refuses any file in this folder that is not listed here.
+.claude-plugin/icon.png
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+LICENSE.txt
+PACKAGE_FILES.txt
+README.md
+skills/doctor-questions/SKILL.md
+skills/doctor-questions/scripts/fonts/ArkPageMono-Regular.ttf
+skills/doctor-questions/scripts/fonts/ArkPageSans-Medium.ttf
+skills/doctor-questions/scripts/fonts/ArkPageSans-Regular.ttf
+skills/doctor-questions/scripts/fonts/ArkPageSerif-Light.ttf
+skills/doctor-questions/scripts/fonts/ArkPageSerifDisplay-Light.ttf
+skills/doctor-questions/scripts/fonts/OFL.txt
+skills/doctor-questions/scripts/make_page.py
+skills/doctor-questions/scripts/onepage.py
+tests/fixtures/empty.json
+tests/fixtures/normal.json
+tests/pagecheck.py
+tests/test_doctor_questions.py
+tools/check_package.py

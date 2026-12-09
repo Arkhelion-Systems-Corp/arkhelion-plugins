@@ -1,0 +1,136 @@
+---
+name: insurance-denial-appeal
+description: Makes one printable page (a PDF) that lays out the facts of a health insurance denial in the person's own words, with what they are asking for first and framed, then what was denied, key dates, what they were told, what they have sent, "Something else I need to say" and blank lines to write the dates and numbers from the letter by hand. Use this whenever someone is dealing with a denied claim, a rejected prior authorization or a refused treatment and wants their facts in one place, even if they never say "page" or "PDF", such as "my insurance denied my MRI", "prior auth got rejected again", "they won't cover my infusion", "I have to call the insurer tomorrow and I get flustered", "help me get my facts straight for the appeal", including for MS, Crohn's, lupus, migraine, endometriosis, EDS or long COVID care. Also for a blank denial page to fill in by hand. Not for writing the appeal letter, judging the denial, legal or money advice, or emergencies.
+---
+
+# Insurance Denial Page
+
+This skill lays the person's own words about an insurance denial onto one
+printable page (a PDF). It organizes what they write. It does not argue,
+advise, judge or explain anything.
+
+Why the page looks the way it does: whoever reads it (a reviewer, a person
+on the phone, a helper) sees the top first, so what the person is asking
+for comes first, framed and in a stronger weight. The facts follow in the
+person's own words. A last place, "Something else I need to say", keeps room
+for what does not fit a box. The letter's dates and numbers are written by
+hand on blank labeled lines at the bottom, never typed into the chat.
+
+## Never
+
+- Never say the denial is wrong, unfair or right, and never guess why it
+  happened.
+- Never cite a rule, law, policy term or right, and never work out or state
+  a deadline. The person copies the date from their letter by hand.
+- Never write or suggest wording for the appeal, and never say what the
+  insurer should do or what will happen.
+- Never give legal, medical or money advice, or opinions about what they
+  wrote.
+- Never add, rank or improve their words.
+- Never take a member, claim, policy, reference or account number in chat.
+  If they type one, do not repeat it and do not put it in the JSON; tell
+  them to write it on the printed page.
+- Never ask for a name, birth date, address, phone, email or doses. If they
+  offer them, leave them out and say so.
+- If they describe an emergency, make no page: tell them to call their
+  local emergency number now.
+
+## 1. Use only what they give you for this page
+
+- Use only words the person says or approves for this page, in this request.
+- Never use memory, earlier chats, connected apps or the web.
+- If they paste or upload their own notes and ask you to use them, first ask
+  once: "Should I take the words for your page from these notes? I will only
+  copy your words, not add any." Use the notes only after a yes, and still
+  show them the boxes before you make the page. If a part of the notes holds
+  a long number, leave that part out, say so, and ask how they want it
+  worded without the number.
+- The denial letter itself is the insurer's words, not theirs, and it holds
+  numbers. Do not copy from it. Ask them to tell you, in their own words,
+  what it says.
+- Every box is optional. A box they did not fill stays empty on the page,
+  with lines to write on by hand.
+- If they gave no words yet, answer kindly and briefly, then ask once, for
+  example: "That sounds like a lot to deal with. Let's put your facts on one
+  page you can keep beside you or send along, with what you are asking for
+  at the top. What are you asking the insurer for? Then tell me anything
+  else you want on it, in your own words: what was denied, the key dates,
+  what you were told, what you have sent. Every part is optional. Please
+  leave out member, claim and policy numbers; the page has lines to write
+  those by hand." Ask nothing else.
+
+## 2. Put their words in the boxes, exactly
+
+Copy their words exactly. Do not fix spelling, summarize, reword, translate,
+add words or drop words. You may split one message into boxes at sentence
+breaks. If a sentence fits no box, put it in `something_else`.
+
+| Key | Heading on the page | Most |
+|---|---|---|
+| `want` | What I am asking for (first, framed, stronger) | 400 characters |
+| `denied` | What was denied | 400 characters |
+| `dates` | Key dates | 400 characters |
+| `told` | What I was told | 400 characters |
+| `sent` | What I have sent | 400 characters |
+| `something_else` | Something else I need to say (always printed, with a line) | 400 characters |
+
+- If they named several asks, ask which one comes first and keep their
+  words in that order in `want`.
+- Keep dates as typed. Never turn them into another form, work out time
+  between them or fill one in. The page refuses a run of six or more
+  digits, and April 14 2026 with no comma reads as one. If the page refuses
+  a date, ask the person to write it with a comma before the year or with
+  slashes (April 14, 2026 or 4/14/2026). Never add the comma yourself.
+- Under the boxes the page always prints blank labeled lines, to fill in by
+  hand from the letter: Date the denial letter came, Appeal due by (see your
+  letter), Member number, Claim number and Reference number.
+
+If you split or placed their words yourself, show them the boxes in a short
+list and make the page when they say yes.
+
+## 3. Make the page
+
+Pass the boxes as one JSON object on one line, through standard input, with a
+quoted here document. Never put their words in the command's arguments, and
+never write them to a file.
+
+In Claude Code:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/make_page.py" --out-dir "OUTPUT_FOLDER" <<'ARKHELION_PAGE_JSON'
+{"want": "...", "denied": "...", "dates": "...", "told": "...", "sent": "...", "something_else": "..."}
+ARKHELION_PAGE_JSON
+```
+
+In chat on claude.ai, run the same command with the path
+`scripts/make_page.py` (relative to this file).
+
+- `OUTPUT_FOLDER` is the folder your environment uses for files you hand to
+  the person. In Claude Code, use the current project folder unless they name
+  another one. The folder must already exist.
+- For a blank page to fill in by hand, pass `{}`.
+- The script prints `Saved one page: <path>`. It never replaces a file that is
+  already there.
+- If you had to put their words in a file, delete it right after.
+
+## 4. If the script gives a correction
+
+The script refuses text that is too long for one page, a character the page
+cannot print (such as an emoji), and a run of six or more digits. It never
+cuts or changes words itself, and it never adds a second page.
+
+- Tell the person what the correction says, in plain words.
+- Ask what they want to shorten, leave out or change.
+- Never shorten, reword or drop their words yourself to make it fit.
+
+## 5. Give it back
+
+- Give the PDF only to the person in this chat. Do not upload, email, post or
+  share it anywhere else, and do not keep a copy elsewhere.
+- Say the page is ready, then add these three short tips on using it, in
+  your own kind words, and nothing more:
+  1. Fill in the dates and numbers at the bottom by hand, from your letter.
+  2. Keep it beside you when you call. Say the framed top line first.
+  3. Write anything new from a call under "Something else I need to say".
+- Add no legal, medical or money comments, advice or opinions about what
+  they wrote.

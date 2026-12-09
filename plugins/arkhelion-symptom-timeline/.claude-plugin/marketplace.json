@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-symptom-timeline",
+      "source": "./",
+      "description": "Puts the dates and words you give it onto one printable page, in the order you give them."
+    }
+  ]
+}

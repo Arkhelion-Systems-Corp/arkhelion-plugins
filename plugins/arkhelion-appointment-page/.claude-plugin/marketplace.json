@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-appointment-page",
+      "source": "./",
+      "description": "Puts the words you give it onto one printable page to bring to a doctor appointment."
+    }
+  ]
+}

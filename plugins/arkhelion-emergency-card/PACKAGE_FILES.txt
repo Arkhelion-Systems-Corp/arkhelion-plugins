@@ -1,0 +1,22 @@
+# Every file allowed in the exported package. tools/check_package.py
+# refuses any file in this folder that is not listed here.
+.claude-plugin/icon.png
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+LICENSE.txt
+PACKAGE_FILES.txt
+README.md
+skills/emergency-card/SKILL.md
+skills/emergency-card/scripts/fonts/ArkPageMono-Regular.ttf
+skills/emergency-card/scripts/fonts/ArkPageSans-Medium.ttf
+skills/emergency-card/scripts/fonts/ArkPageSans-Regular.ttf
+skills/emergency-card/scripts/fonts/ArkPageSerif-Light.ttf
+skills/emergency-card/scripts/fonts/ArkPageSerifDisplay-Light.ttf
+skills/emergency-card/scripts/fonts/OFL.txt
+skills/emergency-card/scripts/make_page.py
+skills/emergency-card/scripts/onepage.py
+tests/fixtures/empty.json
+tests/fixtures/normal.json
+tests/pagecheck.py
+tests/test_emergency_card.py
+tools/check_package.py

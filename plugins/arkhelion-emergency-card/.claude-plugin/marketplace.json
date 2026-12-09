@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-emergency-card",
+      "source": "./",
+      "description": "Puts a few lines you give it on a cut out 3 by 5 inch card, with blank lines for an emergency contact you write by hand."
+    }
+  ]
+}

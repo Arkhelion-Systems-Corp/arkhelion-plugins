@@ -1,0 +1,22 @@
+# Every file allowed in the exported package. tools/check_package.py
+# refuses any file in this folder that is not listed here.
+.claude-plugin/icon.png
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+LICENSE.txt
+PACKAGE_FILES.txt
+README.md
+skills/accommodation-letter/SKILL.md
+skills/accommodation-letter/scripts/fonts/ArkPageMono-Regular.ttf
+skills/accommodation-letter/scripts/fonts/ArkPageSans-Medium.ttf
+skills/accommodation-letter/scripts/fonts/ArkPageSans-Regular.ttf
+skills/accommodation-letter/scripts/fonts/ArkPageSerif-Light.ttf
+skills/accommodation-letter/scripts/fonts/ArkPageSerifDisplay-Light.ttf
+skills/accommodation-letter/scripts/fonts/OFL.txt
+skills/accommodation-letter/scripts/make_page.py
+skills/accommodation-letter/scripts/onepage.py
+tests/fixtures/empty.json
+tests/fixtures/normal.json
+tests/pagecheck.py
+tests/test_accommodation_letter.py
+tools/check_package.py

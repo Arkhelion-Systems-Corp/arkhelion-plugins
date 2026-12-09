@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion-insurance-denial-appeal",
+  "displayName": "Insurance Denial Page by Arkhelion",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.1.0",
+  "description": "Puts the facts of an insurance denial, in your own words, onto one printable page. Every box is optional. It does not argue or advise. Not medical advice.",
+  "author": {
+    "name": "Arkhelion"
+  },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
+  "supportUrl": "https://arkhelion.ai/support/",
+  "keywords": ["insurance", "denial", "printable page", "PDF"]
+}

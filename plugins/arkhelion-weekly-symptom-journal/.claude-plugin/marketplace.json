@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-weekly-symptom-journal",
+      "source": "./",
+      "description": "Puts the words you give it for each day of a week onto one printable page, with a blank space for any day you leave empty."
+    }
+  ]
+}

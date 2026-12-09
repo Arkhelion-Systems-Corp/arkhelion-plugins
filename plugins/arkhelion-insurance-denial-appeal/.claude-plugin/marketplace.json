@@ -1,0 +1,14 @@
+{
+  "name": "arkhelion",
+  "owner": {
+    "name": "Arkhelion"
+  },
+  "description": "Tools by Arkhelion that put your own words on a page.",
+  "plugins": [
+    {
+      "name": "arkhelion-insurance-denial-appeal",
+      "source": "./",
+      "description": "Puts the facts of an insurance denial, in your words, onto one printable page."
+    }
+  ]
+}
