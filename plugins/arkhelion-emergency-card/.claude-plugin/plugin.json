@@ -2,7 +2,7 @@
   "name": "arkhelion-emergency-card",
   "displayName": "Emergency Card by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Puts a few short lines you give it on a cut out 3 by 5 inch card, in your words, with blank lines to write an emergency contact by hand. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
@@ -10,5 +10,5 @@
   "license": "MIT",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
-  "keywords": ["card", "cut out", "printable page", "PDF"]
+  "keywords": ["card", "cut out", "printable page", "PDF", "emergency card", "ICE card", "wallet card", "fainting"]
 }

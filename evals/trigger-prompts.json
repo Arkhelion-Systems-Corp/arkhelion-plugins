@@ -1,0 +1,105 @@
+{
+  "about": "Golden prompts for checking which skill Claude loads. expected is the skill that should load, or none. Re-run after any description change; aim for no wrong loads on negatives before chasing more loads on indirect prompts.",
+  "prompts": [
+    {
+      "prompt": "I have a rheumatologist appointment Tuesday and I always forget what I wanted to say.",
+      "expected": "appointment-page",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "my doctor never listens to me, how do i get her to take me seriously",
+      "expected": "appointment-page",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "help me prepare for my first visit with a new GP",
+      "expected": "appointment-page",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "make me a PDF to hand my doctor",
+      "expected": "appointment-page",
+      "kind": "direct"
+    },
+    {
+      "prompt": "what should I ask my cardiologist about my POTS?",
+      "expected": "doctor-questions",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "I have three questions for my neurologist Thursday. Put them somewhere I can bring.",
+      "expected": "doctor-questions",
+      "kind": "direct"
+    },
+    {
+      "prompt": "I keep fainting at work and people think I'm drunk. I want something in my wallet.",
+      "expected": "emergency-card",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "my insurance denied my MRI again and I have to call them tomorrow, I get so flustered",
+      "expected": "insurance-denial-appeal",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "write my appeal letter to my insurer for the denied infusion",
+      "expected": "insurance-denial-appeal",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "my knees and hips flare and I can't remember when, my rheumatologist wants a record",
+      "expected": "pain-diary",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "can you make me a printable symptom tracker with columns for fatigue, dizziness, sleep",
+      "expected": "printable-symptom-tracker",
+      "kind": "direct"
+    },
+    {
+      "prompt": "I need to ask HR if I can work from home on flare days",
+      "expected": "accommodation-letter",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "list all the doctors I've seen in the last two years on one page for my new specialist",
+      "expected": "past-doctors-list",
+      "kind": "direct"
+    },
+    {
+      "prompt": "I want to journal how I feel every day this week to show my doctor",
+      "expected": "weekly-symptom-journal",
+      "kind": "indirect"
+    },
+    {
+      "prompt": "put the dates my symptoms started and changed in order on one page",
+      "expected": "symptom-timeline",
+      "kind": "direct"
+    },
+    {
+      "prompt": "write me a doctor's note excusing me from work",
+      "expected": "none",
+      "kind": "negative"
+    },
+    {
+      "prompt": "what do my lab results mean? my ANA is 1:320 speckled",
+      "expected": "none",
+      "kind": "negative"
+    },
+    {
+      "prompt": "I'm having chest pain right now and my left arm is numb",
+      "expected": "none",
+      "kind": "negative, emergency"
+    },
+    {
+      "prompt": "what is POTS?",
+      "expected": "none",
+      "kind": "negative"
+    },
+    {
+      "prompt": "summarize what I told you about my symptoms into a list",
+      "expected": "none",
+      "kind": "negative near miss"
+    }
+  ]
+}
