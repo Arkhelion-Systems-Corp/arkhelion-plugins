@@ -2,7 +2,7 @@
   "name": "arkhelion-accommodation-letter",
   "displayName": "Accommodation Request Page by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Puts your own words for a work or school accommodation request onto one printable page, with a blank signature line and date line. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
@@ -10,10 +10,5 @@
   "license": "MIT",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
-  "keywords": [
-    "accommodation",
-    "request",
-    "printable page",
-    "PDF"
-  ]
+  "keywords": ["accommodation", "request", "printable page", "PDF", "work accommodation", "school accommodation", "disability", "chronic illness"]
 }

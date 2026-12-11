@@ -2,7 +2,7 @@
   "name": "arkhelion-pain-diary",
   "displayName": "Pain Diary Page by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Makes one blank printable page with a front and back body outline to mark by hand, beside dated lines for your own words. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
@@ -10,5 +10,5 @@
   "license": "MIT",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
-  "keywords": ["pain diary", "body outline", "printable page", "PDF"]
+  "keywords": ["pain diary", "body outline", "printable page", "PDF", "pain tracker", "body map", "chronic pain", "flare log"]
 }

@@ -2,7 +2,7 @@
   "name": "arkhelion-printable-symptom-tracker",
   "displayName": "Printable Symptom Tracker by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Makes one blank tracker sheet to fill in by hand, with a date column and up to six column names you pick. Every box is optional. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
@@ -10,10 +10,5 @@
   "license": "MIT",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
-  "keywords": [
-    "tracker",
-    "printable page",
-    "PDF",
-    "blank sheet"
-  ]
+  "keywords": ["tracker", "printable page", "PDF", "blank sheet", "symptom tracker", "daily log", "migraine log", "chronic illness"]
 }
