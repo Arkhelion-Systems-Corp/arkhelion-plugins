@@ -45,7 +45,7 @@ TEST_ONLY_LINK = "https://example.invalid/"  # a hostile test string; .invalid n
 MANIFEST_LINKS = ("https://arkhelion.ai/privacy/#plugins", "https://arkhelion.ai/support/")  # directory policy 3A, 3B
 MAX_BYTES = 256 * 1024
 ICON_REL = ".claude-plugin/icon.png"  # the only file allowed to be an image
-ICON_SHA256 = "b47d8a2d6db822224315f750777b515aab8956516ae059c7a930ddb063efaaa4"
+ICON_SHA256 = "a3d2de7c6d4f8ed0ee3eee78f9a6f7f9eed9c937374b969bdf5523cb251f98e7"  # this plugin's own icon (2026-12-11)
 ICON_MAX_BYTES = 2 * 1024 * 1024
 FONT_DIR = SKILL_DIR.replace(os.sep, "/") + "/scripts/fonts/"
 FONT_SHA256 = {  # pinned copies of the shared page fonts
@@ -117,7 +117,7 @@ def check_icon(errors):
     with open(os.path.join(PKG, ICON_REL), "rb") as f:
         data = f.read()
     if hashlib.sha256(data).hexdigest() != ICON_SHA256:
-        return errors.append("icon is not the pinned Arkhelion icon: %s" % ICON_REL)
+        return errors.append("icon is not this plugin's pinned icon: %s" % ICON_REL)
     if len(data) >= ICON_MAX_BYTES or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
         return errors.append("icon must be a PNG under 2 MB: %s" % ICON_REL)
     width = int.from_bytes(data[16:20], "big")
