@@ -10,7 +10,8 @@ It fails (exit 1) when:
 - a file is not plain UTF-8 text, or is 256 KiB or larger. The
   exceptions are the listing icon, .claude-plugin/icon.png, which must be
   the exact Arkhelion icon (SHA-256 pinned below), a square PNG of 512 to
-  2048 pixels and under 2 MB, and the page's font files in
+  2048 pixels and under 2 MB, the one sample page picture,
+  assets/sample-page.webp, pinned the same way, and the page's font files in
   scripts/fonts/, which must be the exact files pinned below (the site's
   own Source Serif 4, Source Sans 3 and Geist Mono, cut down and renamed
   under their open font licence, whose text is pinned too);
@@ -20,8 +21,8 @@ It fails (exit 1) when:
 - SKILL.md has a bad name or description;
 - the README is shorter than 40 words, or any file holds a web link other
   than the one waitlist link and the one link to the matching free page on
-  arkhelion.ai in the README, and the privacy and support links in
-  plugin.json.
+  arkhelion.ai in the README, and the home (that same free page),
+  privacy and support links in plugin.json.
 
 With --zip it also writes the custom skill ZIP, with the skill folder as the
 top level (appointment-page/SKILL.md), and prints its SHA-256. It never
@@ -44,9 +45,11 @@ TOOL_LINK = "https://arkhelion.ai/tools/"  # the matching free page, linked once
 TEST_ONLY_LINK = "https://example.invalid/"  # a hostile test string; .invalid never resolves
 MANIFEST_LINKS = ("https://arkhelion.ai/privacy/#plugins", "https://arkhelion.ai/support/")  # directory policy 3A, 3B
 MAX_BYTES = 256 * 1024
-ICON_REL = ".claude-plugin/icon.png"  # the only file allowed to be an image
-ICON_SHA256 = "aff5781265926377805ac557da9f5ee5ba87fd6cd2a8dbc03b939c451f99ddd0"  # this plugin's own icon (2026-12-11)
+ICON_REL = ".claude-plugin/icon.png"  # the listing icon
+ICON_SHA256 = "97121af169f33bf135fecc0ad4cce672fd30c022fdfe7f08c6ab6e36843d5c80"  # this plugin's own icon (2026-12-11)
 ICON_MAX_BYTES = 2 * 1024 * 1024
+SAMPLE_REL = "assets/sample-page.webp"  # the one picture in the README
+SAMPLE_SHA256 = "cf39202b3156fb8b0799e28ec52a5014c39a22a30584e1f84e03ae4fa6e3be64"  # this plugin's own sample page
 FONT_DIR = SKILL_DIR.replace(os.sep, "/") + "/scripts/fonts/"
 FONT_SHA256 = {  # pinned copies of the shared page fonts
     "ArkPageMono-Regular.ttf": "0d0987ebfcdd6d1cf4bd92f17fb63dac18e4314fc6124db3713fd210a1869cd6",
@@ -126,6 +129,20 @@ def check_icon(errors):
         errors.append("icon must be square, 512 to 2048 pixels: %s" % ICON_REL)
 
 
+def check_sample(have, errors):
+    """The README shows one real sample page, the exact pinned WebP."""
+    if SAMPLE_REL not in have:
+        return errors.append("sample page picture missing: %s" % SAMPLE_REL)
+    with open(os.path.join(PKG, SAMPLE_REL), "rb") as f:
+        data = f.read()
+    if hashlib.sha256(data).hexdigest() != SAMPLE_SHA256:
+        errors.append("sample page is not this plugin's pinned picture: %s" % SAMPLE_REL)
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        errors.append("sample page must be a WebP: %s" % SAMPLE_REL)
+    if len(re.findall(r"!\[[^\]]+\]\(%s\)" % re.escape(SAMPLE_REL), read_text("README.md", errors))) != 1:
+        errors.append("README must show the sample page exactly once, with alt text")
+
+
 def check_fonts(have, errors):
     """The font files and their licence must be the exact pinned files."""
     for name, digest in FONT_SHA256.items():
@@ -161,6 +178,8 @@ def check_plugin_json(errors):
             errors.append("plugin.json needs %r" % key)
     if not isinstance(p.get("author"), dict) or not str(p["author"].get("name", "")).strip():
         errors.append("plugin.json needs author.name")
+    if p.get("homepage") != TOOL_LINK:
+        errors.append("plugin.json homepage must be the matching free page: %s" % TOOL_LINK)
     if "skills" in p:
         vals = p["skills"] if isinstance(p["skills"], list) else [p["skills"]]
         if not all(rel_path_ok(v) for v in vals):
@@ -227,7 +246,7 @@ def check_links_and_readme(files, errors):
                 continue
             if rel.startswith("tests/") and link == TEST_ONLY_LINK:
                 continue
-            if rel == ".claude-plugin/plugin.json" and link in MANIFEST_LINKS:
+            if rel == ".claude-plugin/plugin.json" and link in MANIFEST_LINKS + (TOOL_LINK,):
                 continue
             if rel == "tools/check_package.py" and link in (VIA_LINK, TOOL_LINK, TEST_ONLY_LINK) + MANIFEST_LINKS:
                 continue
@@ -281,10 +300,11 @@ def main(argv):
     check_skill(errors)
     if ICON_REL in have and ICON_REL in want:
         check_icon(errors)
+    check_sample(have, errors)
     check_fonts(have, errors)
     # Pinned files are checked by their hash above: the fonts are binary and
     # the licence text keeps its authors' own web addresses, as it must.
-    check_links_and_readme([r for r in have if r in want and r != ICON_REL
+    check_links_and_readme([r for r in have if r in want and r not in (ICON_REL, SAMPLE_REL)
                             and not r.startswith(FONT_DIR)], errors)
     if errors:
         for e in errors:

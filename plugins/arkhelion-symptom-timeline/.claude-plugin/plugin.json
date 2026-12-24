@@ -2,12 +2,13 @@
   "name": "arkhelion-symptom-timeline",
   "displayName": "Symptom Timeline by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.1",
-  "description": "Puts the dates and words you give it onto one printable page, in the order you give them. Every box is optional. For adults 18 and over. Not medical advice.",
+  "version": "0.1.2",
+  "description": "Your symptoms by date, on one printable page: a medical history timeline for a new doctor, a specialist or a second opinion. It keeps your dates and words as you give them, in your order. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },
   "license": "MIT",
+  "homepage": "https://arkhelion.ai/tools/symptom-timeline/",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
   "keywords": ["timeline", "dates", "printable page", "PDF", "symptom timeline", "medical history", "second opinion", "chronic illness"]

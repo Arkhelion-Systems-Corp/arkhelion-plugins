@@ -8,52 +8,52 @@
     {
       "name": "arkhelion-accommodation-letter",
       "source": "./plugins/arkhelion-accommodation-letter",
-      "description": "Puts your own words for a work or school accommodation request onto one printable page, with a blank signature line and date line."
+      "description": "Your own words for an accommodation letter for work or school, on one printable page, with blank signature and date lines. Hand the accommodation request to HR, a manager, a teacher or a disability office."
     },
     {
       "name": "arkhelion-appointment-page",
       "source": "./plugins/arkhelion-appointment-page",
-      "description": "Puts the words you give it onto one printable page to bring to a doctor appointment."
+      "description": "Get ready for a doctor appointment. Give your symptoms, what changed and what you want to ask, and get one printable page for your doctor visit, in your own words. Good for a new doctor or a second opinion."
     },
     {
       "name": "arkhelion-doctor-questions",
       "source": "./plugins/arkhelion-doctor-questions",
-      "description": "Puts the questions you give it onto one printable page, in your order, each with blank lines for the answer."
+      "description": "Your questions to ask the doctor, on one printable page, in your order, with blank lines to write each answer. Good for the things to ask a doctor that you do not want to forget at your next doctor appointment."
     },
     {
       "name": "arkhelion-emergency-card",
       "source": "./plugins/arkhelion-emergency-card",
-      "description": "Puts a few lines you give it on a cut out 3 by 5 inch card, with blank lines for an emergency contact you write by hand."
+      "description": "A medical emergency card for your wallet, 3 by 5 inches, to print and cut out. It holds up to six short lines in your own words, with blank lines to add an emergency contact by hand."
     },
     {
       "name": "arkhelion-insurance-denial-appeal",
       "source": "./plugins/arkhelion-insurance-denial-appeal",
-      "description": "Puts the facts of an insurance denial, in your words, onto one printable page."
+      "description": "Health insurance claim denied? Put the facts of the insurance denial on one printable page, in your own words, to keep beside you on a call or while you write an insurance appeal letter. It does not argue or advise."
     },
     {
       "name": "arkhelion-pain-diary",
       "source": "./plugins/arkhelion-pain-diary",
-      "description": "Makes one blank printable page with a body outline to mark by hand and dated lines for your own words."
+      "description": "A blank pain diary and body pain chart to print. Shade where it hurts on a front and back body outline, and write on the dated lines beside it. A paper pain log for chronic pain or a flare, with no 0 to 10 scale."
     },
     {
       "name": "arkhelion-past-doctors-list",
       "source": "./plugins/arkhelion-past-doctors-list",
-      "description": "Puts the clinicians you give it, with who, when and a note, onto one printable page in your order."
+      "description": "Every doctor you have seen, on one printable page: who, when and a note in your own words, in your order. Keep it by you for medical history forms, a new specialist or a second opinion."
     },
     {
       "name": "arkhelion-printable-symptom-tracker",
       "source": "./plugins/arkhelion-printable-symptom-tracker",
-      "description": "Makes one blank tracker sheet to fill in by hand, with a date column and up to six column names you pick."
+      "description": "A blank symptom log to print and fill in by hand, with a date column and up to six columns you name. Use it as a daily symptom tracker, a food and symptom diary or a headache log."
     },
     {
       "name": "arkhelion-symptom-timeline",
       "source": "./plugins/arkhelion-symptom-timeline",
-      "description": "Puts the dates and words you give it onto one printable page, in the order you give them."
+      "description": "Your symptoms by date, on one printable page: a medical history timeline for a new doctor, a specialist or a second opinion. It keeps your dates and words as you give them, in your order."
     },
     {
       "name": "arkhelion-weekly-symptom-journal",
       "source": "./plugins/arkhelion-weekly-symptom-journal",
-      "description": "Puts the words you give it for each day of a week onto one printable page, with a blank space for any day you leave empty."
+      "description": "A one week symptom diary on one printable page. Give a few words about each day and it lays out all seven, with blank space for any day you skip. A simple health journal to look back on or show a doctor."
     }
   ]
 }

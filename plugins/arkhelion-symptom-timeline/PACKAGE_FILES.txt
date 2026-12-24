@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/symptom-timeline/SKILL.md
 skills/symptom-timeline/scripts/fonts/ArkPageMono-Regular.ttf
 skills/symptom-timeline/scripts/fonts/ArkPageSans-Medium.ttf

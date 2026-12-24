@@ -15,6 +15,8 @@ Made for adults, 18 and over.
 
 This skill lays out your own words. It does not judge or diagnose you.
 
+![A sample Printable Symptom Tracker, made from made up words](assets/sample-page.webp)
+
 ## What the page holds
 
 The page starts with your title (or "Symptom Tracker") and "Please read this
@@ -23,8 +25,8 @@ first. It is one page." Then comes a printed table:
 - a head row with Date and the column names you gave, exactly as you typed
   them, in your own letters and case
 - ruled rows for handwriting, about 20 of them, down to the bottom of the page
-- quiet lines between the columns, and a footer with where to find a free
-  blank copy
+- quiet lines between the columns, and a footer with where to find more free
+  pages to print
 
 Every row is empty. A food diary or a symptom diary is just a set of column
 names, so there is no separate food diary. With no names, the six empty
@@ -77,8 +79,8 @@ There are two separate parts. They work differently.
    the PDF, and keeps no logs or temporary files.
 
 The skill tells Claude to use only what you give it for this page: never
-earlier chats or memory. If you paste or upload your own notes, Claude
-asks first, then copies only your words from them.
+earlier chats, memory or uploaded files. If you paste your own notes,
+Claude asks first, then copies only your words from them.
 
 ## If the page does not come back
 

@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/emergency-card/SKILL.md
 skills/emergency-card/scripts/fonts/ArkPageMono-Regular.ttf
 skills/emergency-card/scripts/fonts/ArkPageSans-Medium.ttf

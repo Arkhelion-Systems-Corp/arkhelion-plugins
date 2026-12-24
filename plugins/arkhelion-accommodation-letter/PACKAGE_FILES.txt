@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/accommodation-letter/SKILL.md
 skills/accommodation-letter/scripts/fonts/ArkPageMono-Regular.ttf
 skills/accommodation-letter/scripts/fonts/ArkPageSans-Medium.ttf

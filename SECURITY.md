@@ -26,7 +26,8 @@ confirmed. We will credit you in the CHANGELOG if you would like.
   - each plugin's icon, `.claude-plugin/icon.png`;
   - the five pinned font files in each plugin's `scripts/fonts/` folder,
     under the SIL Open Font License (`OFL.txt` beside them);
-  - the sample page picture, `assets/sample-appointment-page.png`.
+  - the sample page picture, `assets/sample-appointment-page.png`;
+  - one store picture for each plugin, in `assets/listing/`.
 - Every plugin's package check and tests run on each change.
 
 ## Supported versions

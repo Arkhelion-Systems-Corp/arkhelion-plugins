@@ -59,7 +59,7 @@ measure = OP.measure
 wrap = OP.wrap
 
 PLACES = 8
-QUESTION_MOST = 100
+QUESTION_MOST = 160
 
 # The one box: a list of questions, in the person's words and order.
 FIELDS = (("questions", "Questions", "list", PLACES, QUESTION_MOST),)

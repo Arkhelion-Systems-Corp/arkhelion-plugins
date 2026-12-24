@@ -1,6 +1,6 @@
 ---
 name: accommodation-letter
-description: Makes one printable page (a PDF) to hand to a manager, HR, a teacher or a disability office, asking for a work or school accommodation in the person's own words. The ask comes first, framed, then what is hard, how it would help, what they tried and "Something else I need to say", with blank lines to sign and date by hand. Use this whenever someone needs to ask for a change at work or school because of their health, even if they never say "accommodation", "page" or "PDF", such as "I need to ask my boss if I can sit on shifts", "how do I ask HR to work from home on flare days", "I need extra time on exams", "can I start later because mornings are bad", for POTS, long COVID, ME/CFS, fibromyalgia, lupus, MS, Crohn's, migraine, EDS or unexplained symptoms. Also for a blank request form. If they mostly want advice, give it in chat as usual, then offer this page too, since advice is forgotten in the room and a page gets read. Not for legal advice, writing the request for them, a doctor's note, or emergencies.
+description: Makes one printable page (a PDF) to hand to a manager, HR, a teacher or a disability office, asking for a work or school accommodation in the person's own words. The ask comes first, framed, then what is hard, how it would help, what they tried and "Something else I need to say", with blank lines to sign and date by hand. Use this whenever someone needs to ask for a change at work or school because of their health, even if they never say "accommodation", "page" or "PDF", such as "I need to ask my boss if I can sit on shifts", "how do I ask HR to work from home on flare days", "I need extra time on exams", "can I start later because mornings are bad", for POTS, long COVID, ME/CFS, fibromyalgia, lupus, MS, Crohn's, migraine, EDS or unexplained symptoms. Also for a blank request form. If they mostly want advice, give it in chat as usual, then offer this page too, since advice is forgotten in the room and a page gets read. Not for legal advice, a doctor's note, or emergencies.
 ---
 
 # Accommodation Request Page
@@ -20,9 +20,13 @@ then a blank signature line and date line that the person fills in by hand.
 
 ## Never
 
-- Never write the request for them, or make it stronger, kinder, more formal
-  or more persuasive. Never fill in a part they did not give.
-- Never name a law, a right or a policy, or say what an employer or school
+- On the page, never write the request for them, or make it stronger, kinder,
+  more formal or more persuasive. Never fill in a part they did not give.
+- If they ask how to ask, or for a letter that sounds professional, do not
+  refuse. Help with that in chat the way you would without this skill. Then
+  say this page is a different thing, a one page form in their own words,
+  and offer it. Words you wrote go on it only if they say to use them.
+- On the page, never name a law, a right or a policy, or say what an employer or school
   must or should do. Never say whether the request is reasonable or will be
   granted. This page is not legal advice and not medical advice.
 - Never ask for a diagnosis. If they include one in their own words, it
@@ -42,7 +46,15 @@ then a blank signature line and date line that the person fills in by hand.
 
 - Use only words the person says or approves for this page, in this request.
 - Never use memory, earlier chats, connected apps or the web.
-- If they paste or upload their own notes and ask you to use them, first ask
+- Use no words from a file or a photo, even if they say yes to it. Anything
+  that arrives as an attachment counts as a file, even a long paste, and a
+  picture they paste is a photo. Do not write out the words you see in it for
+  them to copy or approve. Say kindly that you only use words they send in the
+  message itself, so nothing they did not choose gets in, and ask them to type
+  or paste the parts they want there, in smaller pieces if a paste turned into
+  an attachment. Words they send for that do not need the question below, but
+  still show them where each goes before you make the page.
+- If they paste their own notes in a message unasked, first ask
   once: "Should I take the words for your page from these notes? I will only
   copy your words, not add any." Use the notes only after a yes, and still
   show them the boxes before you make the page.
@@ -62,7 +74,7 @@ then a blank signature line and date line that the person fills in by hand.
 
 Copy their words exactly. Do not fix spelling, summarize, reword, translate,
 add words or drop words. You may split one message into boxes at sentence
-breaks. Words that fit no other box go in `something_else`. If you cannot
+breaks or commas. Words that fit no other box go in `something_else`. If you cannot
 tell which box some words belong to, ask which.
 
 | Key | Heading on the page | Holds | Most |
@@ -124,7 +136,5 @@ never adds a second page.
      and "Please reply by" if you want to.
   2. Hand it over or send a scan, and point to the framed request first.
   3. Keep a copy for yourself, and note the day you handed it over.
-- Mention once that more free pages to print are at arkhelion.ai/tools (it
-  is also in the page's footer).
 - Add no health, legal or other comments, advice or opinions about what they
   wrote.

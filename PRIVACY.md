@@ -4,7 +4,9 @@ Short version: these plugins keep nothing and send nothing.
 
 ## What each plugin does with your words
 
-- **Reads:** only the words you type for that one page.
+- **Reads:** only the words you give it for that one page, never
+  earlier chats, memory or uploaded files. If you paste your own notes,
+  it asks first.
 - **Stores:** nothing. No account, no log, no copy.
 - **Sends:** nothing. The page maker opens no network connection.
 - **Keeps:** nothing after the page is made.

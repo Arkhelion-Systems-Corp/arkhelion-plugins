@@ -8,7 +8,7 @@
     {
       "name": "arkhelion-insurance-denial-appeal",
       "source": "./",
-      "description": "Puts the facts of an insurance denial, in your words, onto one printable page."
+      "description": "Health insurance claim denied? Put the facts of the insurance denial on one printable page, in your own words, to keep beside you on a call or while you write an insurance appeal letter. It does not argue or advise."
     }
   ]
 }

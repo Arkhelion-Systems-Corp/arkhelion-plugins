@@ -46,7 +46,7 @@ _spec.loader.exec_module(OP)
 
 DEFAULT_TITLE = "Symptom Tracker"
 FILE_STEM = "symptom-tracker"
-TOOL = "tools/diary-pages"  # the free blank diary to print on arkhelion.ai
+TOOL = None  # no blank copy of this page on the site: the footer lists the free pages
 READ_FIRST = OP.READ_FIRST
 ATTRIBUTION = OP.ATTRIBUTION
 DISCLAIMER = OP.DISCLAIMER
@@ -60,7 +60,7 @@ measure = OP.measure
 
 MOST_COLUMNS = 6
 TITLE_MOST = 30  # the title shrinks to fit; 30 of the widest letters still fit
-NAME_MOST = 18
+NAME_MOST = 30
 
 # Both boxes are optional. The title is one text; the columns are a list.
 FIELDS = (
@@ -99,7 +99,7 @@ def columns(names):
 def layout(boxes):
     """Return (drawing steps, lines over). The grid never overflows: names
     of up to three lines leave 20 or more rows, and the widest possible
-    names (four lines) leave 19. Only blank rows ever give way."""
+    names (five lines) leave 18. Only blank rows ever give way."""
     title = boxes.get("title", DEFAULT_TITLE)
     ops, y = OP.page_top(title)
     ops[1] = ("text", LEFT, OP.TITLE_Y, _title_size(title), title, "title")

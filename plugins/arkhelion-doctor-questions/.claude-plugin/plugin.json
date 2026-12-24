@@ -2,12 +2,13 @@
   "name": "arkhelion-doctor-questions",
   "displayName": "Doctor Questions Page by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.1",
-  "description": "Puts the questions you give it onto one printable page, in your order, each with blank lines to write the answer. Every box is optional. For adults 18 and over. Not medical advice.",
+  "version": "0.1.2",
+  "description": "Your questions to ask the doctor, on one printable page, in your order, with blank lines to write each answer. Good for the things to ask a doctor that you do not want to forget at your next doctor appointment. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },
   "license": "MIT",
+  "homepage": "https://arkhelion.ai/tools/questions-for-doctor/",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
   "keywords": ["questions", "printable page", "PDF", "visit", "doctor appointment", "questions for doctor", "patient", "chronic illness"]

@@ -16,6 +16,8 @@ Made for adults, 18 and over.
 
 This skill lays out your own words. It does not judge or diagnose you.
 
+![A sample Doctor Questions Page, made from made up words](assets/sample-page.webp)
+
 ## What the page holds
 
 The page starts with "Please read this first. It is one page." and has a
@@ -78,8 +80,8 @@ There are two separate parts. They work differently.
    the PDF, and keeps no logs or temporary files.
 
 The skill tells Claude to use only what you give it for this page: never
-earlier chats or memory. If you paste or upload your own notes, Claude
-asks first, then copies only your questions from them, in your words.
+earlier chats, memory or uploaded files. If you paste your own notes,
+Claude asks first, then copies only your questions from them, in your words.
 
 ## If the page does not come back
 

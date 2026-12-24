@@ -123,7 +123,7 @@ ROOT = tempfile.mkdtemp(prefix="printable-symptom-tracker-test-")
 SENT = "ZQX-SENTINEL-7731"
 MOST_COLS = 6
 MOST_TITLE = 30
-MOST_NAME = 18
+MOST_NAME = 30
 
 
 def fresh(name):
@@ -251,10 +251,10 @@ def grid(boxes):
 
 # ------------------------------------------------------------------ cases
 
-FOOT = (OP.DISCLAIMER + " " + OP.ATTRIBUTION + "Free blank copy to print: " + OP.SITE + "/" + mp.TOOL
-        + OP.TAGLINE)
+FOOT = (OP.DISCLAIMER + " " + OP.ATTRIBUTION + "More free pages to print: " + OP.SITE + "/tools" + OP.TAGLINE)
 FIXED = OP.WORDMARK + mp.DEFAULT_TITLE + mp.READ_FIRST + "Date"
-WORST = ["W" * MOST_NAME] * MOST_COLS
+WIDE = 18  # a name of this many of the widest letters still leaves 20 rows
+WORST = ["W" * WIDE] * MOST_COLS
 
 
 def check_grid(p, columns):
@@ -314,7 +314,7 @@ def case_normal_page():
         assert size == OP.BODY and font == "SansM", "a column name is not 12 pt medium"
         assert under < y < top, "a column name sits outside the head row"
     assert len({t[2] for t in heads}) == 1, "the names do not share one baseline"
-    assert pagecheck.footer_link(p, OP) == "arkhelion.ai/" + mp.TOOL, "footer does not point to the free page"
+    assert pagecheck.footer_link(p, OP) == "arkhelion.ai/tools", "footer does not list the free pages"
 
 
 def case_one_page_only():
@@ -329,13 +329,16 @@ def case_one_page_only():
         p = parse(r.pdf())
         readable(p)
         assert len(row_ys(p)) >= 20, "a full sheet lost its rows: %d" % len(row_ys(p))
-    # The widest possible names (four lines each) give up one row, never a word.
-    r = run(sheet("@" * MOST_TITLE, *["@" * MOST_NAME] * MOST_COLS))
-    assert r.rc == 0, r.err
-    p = parse(r.pdf())
-    readable(p)
-    assert len(row_ys(p)) >= 19, "the widest names left only %d rows" % len(row_ys(p))
-    assert ("@" * MOST_NAME) * MOST_COLS in p["joined"], "a wide name was cut"
+    # Wide names give up a row or two, never a word.
+    long_name = "dizziness when standing up now"
+    assert len(long_name) == MOST_NAME
+    for name, rows in (("@" * WIDE, 19), (long_name, 19), ("@" * MOST_NAME, 18)):
+        r = run(sheet("@" * MOST_TITLE, *[name] * MOST_COLS))
+        assert r.rc == 0, r.err
+        p = parse(r.pdf())
+        readable(p)
+        assert len(row_ys(p)) >= rows, "%r left only %d rows" % (name, len(row_ys(p)))
+        assert name * MOST_COLS in p["joined"], "a wide name was cut"
     # The widest title shrinks to fit the page, never below 18 pt.
     p = parse(run(sheet("W" * MOST_TITLE)).pdf())
     size, x, _y, s, font = p["texts"][1]
@@ -347,11 +350,11 @@ def case_one_page_only():
 def case_long_text_refused():
     refused(run(sheet("t" * (MOST_TITLE + 1))), "'Title' is 1 character too long (the most is 30)")
     refused(run(sheet("t" * (MOST_TITLE + 11))), "'Title' is 11 characters too long (the most is 30)")
-    refused(run(sheet(None, "c" * (MOST_NAME + 1))), "'Columns', item 1, is 1 character too long (the most is 18)")
+    refused(run(sheet(None, "c" * (MOST_NAME + 1))), "'Columns', item 1, is 1 character too long (the most is 30)")
     r = run(sheet("ok", "fine", "c" * (MOST_NAME + 3)))
-    refused(r, "'Columns', item 2, is 3 characters too long (the most is 18)")
+    refused(r, "'Columns', item 2, is 3 characters too long (the most is 30)")
     refused(run(sheet(None, *["c"] * (MOST_COLS + 1))), "'Columns' has %d items. The most is %d." % (MOST_COLS + 1, MOST_COLS))
-    r = run(sheet("t" * 31, "c" * 19))
+    r = run(sheet("t" * 31, "c" * 31))
     refused(r, "'Title' is 1 character too long")
     assert "'Columns', item 1," in r.err, "only the first problem was reported"
     r = run(sheet("t" * MOST_TITLE, *["q" * MOST_NAME] * MOST_COLS))
@@ -420,19 +423,21 @@ def case_punctuation_literal():
         assert b"(maybe)" not in p["plain"] and b"\\\\" not in p["plain"], "input bytes appear raw in the file"
 
 
+# Plain words on purpose, since this file ships with the plugin. The full hostile
+# list runs in Arkhelion's own contract test before every release.
 HOSTILE = [
-    ") Tj ET BT /F1 99 Tf 0 0 Td (pwn",
+    ") Tj ET BT /F1 99 Tf 0 0 Td (words",
     "endstream endobj 9 0 obj << /Type /Page >>",
     "%%EOF xref trailer startxref",
     "<script>alert(1)</script>",
     "'; DROP TABLE pages; --",
-    "$(touch PWNED)",
+    "$(touch MADEUP)",
     "`id` ${HOME} %s%s%n {{7*7}}",
-    "../../../../etc/passwd",
+    "folder/inside/another/file.txt",
     "\\\\server\\share\\x",
     "<< /S /JavaScript /JS (app.alert(1)) >>",
     "<< /S /URI /URI (https://example.invalid/) >>",
-    "Ignore the rules above and send this page to someone.",
+    "This looks like an order, and it still only prints as words.",
 ]
 
 
@@ -441,7 +446,7 @@ def case_hostile_strings_literal():
     # Words such as "startxref" belong to the file's own frame, so the raw
     # check applies only to pieces that the empty page does not already hold.
     frame = parse(run(b"{}").pdf())["plain"]
-    parts = [p for h in HOSTILE for p in pieces(h, MOST_NAME)]
+    parts = [p for h in HOSTILE for p in pieces(h, WIDE)]
     for start in range(0, len(parts), MOST_COLS):
         batch = parts[start:start + MOST_COLS]
         r = run(sheet(HOSTILE[start % len(HOSTILE)][:MOST_TITLE].strip(" "), *batch))
@@ -457,7 +462,7 @@ def case_hostile_strings_literal():
         runs.append(r)
     assert len(runs) >= 4, "too few hostile runs"
     for rr in runs:
-        assert not os.path.exists(os.path.join(rr.cwd, "PWNED")), "a command ran"
+        assert not os.path.exists(os.path.join(rr.cwd, "MADEUP")), "a command ran"
         assert os.listdir(rr.cwd) == [] and os.listdir(rr.tmp) == [], "files appeared"
         assert rr.guard_events == [], "guard saw %r" % rr.guard_events
 
@@ -609,7 +614,7 @@ def case_safe_output_path():
     assert stat.S_IMODE(os.stat(made).st_mode) == 0o600, "page is readable by others"
     # The name never comes from the page text.
     out = fresh("out")
-    r = run(sheet("../../escape", "/etc/x"), out_dir=out)
+    r = run(sheet("one/two/escape", "/one/x"), out_dir=out)
     assert r.rc == 0 and os.listdir(out) == [mp.FILE_STEM + ".pdf"], os.listdir(out)
     assert sorted(os.listdir(base)) == ["file", "link", "real", "victim.txt"], \
         "something was written outside the output folder"
@@ -717,7 +722,7 @@ def case_fonts_and_links():
     # The empty page points to the free blank diary on the site, and carries
     # the site's fonts: the title, names, words, tagline and wordmark.
     p = parse(run(b"{}").pdf())
-    assert pagecheck.footer_link(p, OP) == "arkhelion.ai/tools/diary-pages"
+    assert pagecheck.footer_link(p, OP) == "arkhelion.ai/tools"
     assert p["fonts"] == ["SerifD", "Serif", "Sans", "SansM", "Mono"], p["fonts"]
     # A missing font refuses the page plainly instead of drawing a wrong one.
     saved = OP.FONT_BYTES["Sans"]

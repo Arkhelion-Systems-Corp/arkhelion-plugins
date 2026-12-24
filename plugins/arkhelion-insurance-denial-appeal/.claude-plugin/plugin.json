@@ -2,12 +2,13 @@
   "name": "arkhelion-insurance-denial-appeal",
   "displayName": "Insurance Denial Page by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.1",
-  "description": "Puts the facts of an insurance denial, in your own words, onto one printable page. Every box is optional. For adults 18 and over. It does not argue or advise. Not medical advice.",
+  "version": "0.1.2",
+  "description": "Health insurance claim denied? Put the facts of the insurance denial on one printable page, in your own words, to keep beside you on a call or while you write an insurance appeal letter. It does not argue or advise. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },
   "license": "MIT",
+  "homepage": "https://arkhelion.ai/tools/",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
   "keywords": ["insurance", "denial", "printable page", "PDF", "insurance appeal", "prior authorization", "health insurance", "claim denied"]

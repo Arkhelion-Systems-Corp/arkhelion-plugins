@@ -108,6 +108,7 @@ SCISSORS_SCALE = 0.62
 STEPS_HEAD = "Before you cut them out"
 STEPS = (
     "Write the contact's name and phone on both cards, by hand.",
+    "Each card should be 3 by 5 inches. If not, print again at actual size (100%).",
     "Cut along the dashed lines.",
     "Keep one card in your wallet and one in your bag.",
     "Make a new card when anything on it changes.",

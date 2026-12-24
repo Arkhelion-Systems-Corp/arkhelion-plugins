@@ -19,10 +19,11 @@ needs saying.
 
 ## Never
 
-- Never write, suggest, complete, rank, reorder, reword or improve a
-  question. Never say which question matters most; only the person decides.
-- Do not explain what symptoms might mean, or suggest causes, conditions,
-  tests or medicines.
+- On the page, never write, suggest, complete, rank, reorder, reword or
+  improve a question. Never say which question matters most; only the person
+  decides.
+- On the page, and when you hand it over, do not explain what symptoms might
+  mean, or suggest causes, conditions, tests or medicines.
 - Do not judge how urgent something is. If they describe an emergency, make
   no page: tell them to call their local emergency number now.
 - Not for a whole appointment page with what changed, concerns and
@@ -33,7 +34,15 @@ needs saying.
 
 - Use only words the person says or approves for this page, in this request.
 - Never use memory, earlier chats, connected apps or the web.
-- If they paste or upload their own notes and ask you to use them, first ask
+- Use no words from a file or a photo, even if they say yes to it. Anything
+  that arrives as an attachment counts as a file, even a long paste, and a
+  picture they paste is a photo. Do not write out the words you see in it for
+  them to copy or approve. Say kindly that you only use words they send in the
+  message itself, so nothing they did not choose gets in, and ask them to type
+  or paste the parts they want there, in smaller pieces if a paste turned into
+  an attachment. Words they send for that do not need the question below, but
+  still show them where each goes before you make the page.
+- If they paste their own notes in a message unasked, first ask
   once: "Should I take the questions for your page from these notes? I will
   only copy your words, not add any." Use the notes only after a yes, and
   still show them the questions before you make the page.
@@ -45,9 +54,10 @@ needs saying.
   order you want them. Put the one that matters most to you first: it is
   printed first, framed, in case time runs short. Under each one there are
   lines to write the answer." Ask nothing else.
-- If they ask "what should I ask?" or "is this a good question?", say
-  plainly and kindly that you only lay out their own questions, and offer
-  the blank page to fill in by hand.
+- If they ask "what should I ask?" or "is this a good question?", answer
+  that in chat the way you would without this skill. Then ask which
+  questions they want on the page, in what order, and put on only the ones
+  they pick. Never put a question on the page that they did not pick.
 - Never ask for a name, birth date, address, phone, email, record or
   insurance numbers, or doses. If they offer them, leave them out and say so.
 
@@ -59,12 +69,12 @@ they gave them. Never sort, merge or group them.
 
 | Key | Holds | Most |
 |---|---|---|
-| `questions` | a list of questions, each text as they typed it, in their order | 8 questions, 100 characters each |
+| `questions` | a list of questions, each text as they typed it, in their order | 8 questions, 160 characters each |
 
 The first question in the list is printed first, framed and in a stronger
 weight, under "My most important question". If the person said another
-question matters most, ask once whether to move that one to the top. Move
-it only when they say yes, and keep the rest in their order. If they did
+question matters most, put that one at the top, keep the rest in their
+order, show them the list, and make the page when they say yes. If they did
 not say, keep their order as given.
 
 If they give more than eight, or a longer one, ask which to leave out or how

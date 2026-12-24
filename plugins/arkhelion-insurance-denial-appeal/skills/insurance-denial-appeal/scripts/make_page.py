@@ -108,9 +108,28 @@ BOXES_END = HAND_Y + HAND_GAP
 MOST_DIGITS = 5
 
 
+# A whole date in the shapes people type from a letter: 04-20-2026,
+# 4/20/2026, 2026-04-20 and April 14 2026 (with or without the comma). The
+# year must be 19xx or 20xx, and no digit, or dash with a digit, may touch
+# either end, so a longer number never passes as a date.
+_MONTH = r"(?:0?[1-9]|1[0-2])"
+_DAY = r"(?:0?[1-9]|[12][0-9]|3[01])"
+_YEAR = r"(?:19|20)[0-9]{2}"
+_NAMES = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+          r"|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+_DATE = OP.re.compile(
+    r"(?<![0-9])(?<![0-9][-/])(?:"
+    + _MONTH + "([-/])" + _DAY + r"\1" + _YEAR
+    + "|" + _YEAR + "([-/])" + _MONTH + r"\2" + _DAY
+    + r"|\b" + _NAMES + r"\.? " + _DAY + r"(?:st|nd|rd|th)?,? " + _YEAR
+    + r")(?![0-9])(?![-/][0-9])", OP.re.IGNORECASE)
+
+
 def _has_number(text):
     """True when the text holds a run of more than five digits, a single
-    space or dash between two digits allowed (like 123 456 or 12-34-56)."""
+    space or dash between two digits allowed (like 123 456 or 12-34-56).
+    Whole dates are read as dates, not as numbers."""
+    text = _DATE.sub("/", text)
     run = 0
     for i, ch in enumerate(text):
         if "0" <= ch <= "9":
@@ -149,10 +168,11 @@ def _hand_lines(ops, y):
     return y + ROW_GAP
 
 
-def layout(boxes, blank=None, gap=GAPS[0]):
+def layout(boxes, blank=None, gap=GAPS[0], after=0):
     """Return (drawing steps, lines over). blank maps an empty box to how
-    many lines it gets to write on by hand; only this blank space and the
-    room between sections ever change to fit."""
+    many lines it gets to write on by hand; after is how many lines follow
+    the typed words in the last box, for notes from a call. Only this blank
+    space and the room between sections ever change to fit."""
     blank = blank or {}
     ops, y = OP.page_top(TITLE)
     y -= TOP_GAP
@@ -185,6 +205,8 @@ def layout(boxes, blank=None, gap=GAPS[0]):
         for line in wrap(value, BODY, RIGHT - X):
             y -= LEAD
             ops.append(("text", X, y, BODY, line))
+        if key == "something_else":
+            y = _blank(ops, y, after)
 
     _hand_lines(ops, HAND_Y)
     OP.page_foot(ops, TOOL)
@@ -196,6 +218,7 @@ def layout(boxes, blank=None, gap=GAPS[0]):
 ROOM_ORDER = ("told", "denied", "sent", "dates", "something_else", "want")
 KEEP_ONE = ("want", "something_else")  # these always keep a line to write on
 MOST_BLANK = 4
+MOST_AFTER = 2   # lines under typed words in the last box, when there is room
 
 
 def _refuse_numbers(boxes):
@@ -204,8 +227,8 @@ def _refuse_numbers(boxes):
             raise OP.Refusal(
                 "'%s' has digits that look like a member, claim, policy or account "
                 "number. Please leave numbers out; this page has blank lines to write "
-                "them by hand. Dates are fine with a comma before the year or with "
-                "slashes, like April 14, 2026 or 4/14/2026." % head
+                "them by hand. Whole dates are fine, like April 14, 2026, 4/14/2026 "
+                "or 04-14-2026." % head
             )
 
 
@@ -215,16 +238,19 @@ def _layout_fit(boxes):
     else" always keep one). The person's own words are never cut; if they
     still do not fit, the page is refused.
 
-    When there is room to spare, it goes to empty boxes a line at a time,
-    most useful box first."""
+    When there is room to spare, words typed in the last box get a line under
+    them, then empty boxes get more a line at a time, most useful box first."""
     _refuse_numbers(boxes)
     empty = [k for k in ROOM_ORDER if k not in boxes]
     tries = []
-    for lines in (2, 1, 0):
-        for gap in GAPS:
-            tries.append(({k: max(lines, 1) if k in KEEP_ONE else lines for k in empty}, gap))
-    for blank, gap in tries:
-        ops, over = layout(boxes, blank, gap)
+    # Words typed in the last box keep a line under them, for notes from a
+    # call, unless the page needs that room for typed words.
+    for after in ((1, 0) if "something_else" in boxes else (0,)):
+        for lines in (2, 1, 0):
+            for gap in GAPS:
+                tries.append(({k: max(lines, 1) if k in KEEP_ONE else lines for k in empty}, gap, after))
+    for blank, gap, after in tries:
+        ops, over = layout(boxes, blank, gap, after)
         if not over:
             break
     if over:
@@ -236,12 +262,18 @@ def _layout_fit(boxes):
             if blank[key] >= MOST_BLANK:
                 continue
             blank[key] += 1
-            trial = layout(boxes, blank, gap)
+            trial = layout(boxes, blank, gap, after)
             if trial[1]:
                 blank[key] -= 1
                 continue
             ops, over = trial
             grown = True
+    while after and after < MOST_AFTER:
+        after += 1
+        trial = layout(boxes, blank, gap, after)
+        if trial[1]:
+            break
+        ops, over = trial
     return ops, over
 
 

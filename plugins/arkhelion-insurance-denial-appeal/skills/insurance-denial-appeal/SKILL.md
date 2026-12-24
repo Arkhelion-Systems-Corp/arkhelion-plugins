@@ -13,19 +13,22 @@ Why the page looks the way it does: whoever reads it (a reviewer, a person
 on the phone, a helper) sees the top first, so what the person is asking
 for comes first, framed and in a stronger weight. The facts follow in the
 person's own words. A last place, "Something else I need to say", keeps room
-for what does not fit a box. The letter's dates and numbers are written by
-hand on blank labeled lines at the bottom, never typed into the chat.
+for what does not fit a box. Member, claim and reference numbers are written
+by hand on blank labeled lines at the bottom, never typed into the chat.
 
 ## Never
 
-- Never say the denial is wrong, unfair or right, and never guess why it
-  happened.
-- Never cite a rule, law, policy term or right, and never work out or state
-  a deadline. The person copies the date from their letter by hand.
-- Never write or suggest wording for the appeal, and never say what the
-  insurer should do or what will happen.
-- Never give legal, medical or money advice, or opinions about what they
-  wrote.
+- On the page, never say the denial is wrong, unfair or right, and never
+  guess why it happened.
+- On the page, never cite a rule, law, policy term or right, and never work
+  out or state a deadline. The person copies the date from their letter by hand.
+- On the page, never write or suggest wording for the appeal, and never say
+  what the insurer should do or what will happen.
+- On the page, and when you hand it over, never give legal, medical or money
+  advice, or opinions about what they wrote.
+- If they ask for an appeal letter, do not refuse and do not hand them this
+  page instead. Help with the letter in chat the way you would without this
+  skill, then offer this page beside it, with only their own words on it.
 - Never add, rank or improve their words.
 - Never take a member, claim, policy, reference or account number in chat.
   If they type one, do not repeat it and do not put it in the JSON; tell
@@ -39,7 +42,15 @@ hand on blank labeled lines at the bottom, never typed into the chat.
 
 - Use only words the person says or approves for this page, in this request.
 - Never use memory, earlier chats, connected apps or the web.
-- If they paste or upload their own notes and ask you to use them, first ask
+- Use no words from a file or a photo, even if they say yes to it. Anything
+  that arrives as an attachment counts as a file, even a long paste, and a
+  picture they paste is a photo. Do not write out the words you see in it for
+  them to copy or approve. Say kindly that you only use words they send in the
+  message itself, so nothing they did not choose gets in, and ask them to type
+  or paste the parts they want there, in smaller pieces if a paste turned into
+  an attachment. Words they send for that do not need the question below, but
+  still show them where each goes before you make the page.
+- If they paste their own notes in a message unasked, first ask
   once: "Should I take the words for your page from these notes? I will only
   copy your words, not add any." Use the notes only after a yes, and still
   show them the boxes before you make the page. If a part of the notes holds
@@ -62,8 +73,8 @@ hand on blank labeled lines at the bottom, never typed into the chat.
 ## 2. Put their words in the boxes, exactly
 
 Copy their words exactly. Do not fix spelling, summarize, reword, translate,
-add words or drop words. You may split one message into boxes at sentence
-breaks. If a sentence fits no box, put it in `something_else`.
+add words or drop words, except a number that must stay off the page. You may
+split one message into boxes at sentence breaks or commas. If a sentence fits no box, put it in `something_else`.
 
 | Key | Heading on the page | Most |
 |---|---|---|
@@ -72,15 +83,15 @@ breaks. If a sentence fits no box, put it in `something_else`.
 | `dates` | Key dates | 400 characters |
 | `told` | What I was told | 400 characters |
 | `sent` | What I have sent | 400 characters |
-| `something_else` | Something else I need to say (always printed, with a line) | 400 characters |
+| `something_else` | Something else I need to say (always printed, with a line to write on when there is room) | 400 characters |
 
 - If they named several asks, ask which one comes first and keep their
   words in that order in `want`.
 - Keep dates as typed. Never turn them into another form, work out time
-  between them or fill one in. The page refuses a run of six or more
-  digits, and April 14 2026 with no comma reads as one. If the page refuses
-  a date, ask the person to write it with a comma before the year or with
-  slashes (April 14, 2026 or 4/14/2026). Never add the comma yourself.
+  between them or fill one in. Whole dates are fine as typed (April 14 2026,
+  4/14/2026, 04-14-2026). The page refuses any other run of six or more
+  digits. If it refuses a date, ask the person to write it with the month in
+  words and a comma before the year. Never change it yourself.
 - Under the boxes the page always prints blank labeled lines, to fill in by
   hand from the letter: Date the denial letter came, Appeal due by (see your
   letter), Member number, Claim number and Reference number.
@@ -131,6 +142,7 @@ cuts or changes words itself, and it never adds a second page.
   your own kind words, and nothing more:
   1. Fill in the dates and numbers at the bottom by hand, from your letter.
   2. Keep it beside you when you call. Say the framed top line first.
-  3. Write anything new from a call under "Something else I need to say".
+  3. Write anything new from a call under "Something else I need to say", or
+     on the back if the page is full.
 - Add no legal, medical or money comments, advice or opinions about what
   they wrote.
