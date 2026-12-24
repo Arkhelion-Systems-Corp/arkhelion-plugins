@@ -8,7 +8,7 @@
     {
       "name": "arkhelion-doctor-questions",
       "source": "./",
-      "description": "Puts the questions you give it onto one printable page, in your order, each with blank lines for the answer."
+      "description": "Your questions to ask the doctor, on one printable page, in your order, with blank lines to write each answer. Good for the things to ask a doctor that you do not want to forget at your next doctor appointment."
     }
   ]
 }

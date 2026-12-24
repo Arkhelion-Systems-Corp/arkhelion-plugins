@@ -6,8 +6,8 @@ description: Makes a one-page printable timeline (a PDF) of dated events in the 
 # Symptom Timeline
 
 This skill lays the person's own dates and words onto one printable page (a
-PDF), row by row, in the order they give. It does not sort, add, judge or
-explain anything.
+PDF), row by row, in the order they give, or in date order if they ask for
+it. It does not add, judge or explain anything.
 
 The page, top to bottom: what they most want the reader to know, framed and
 in a stronger weight, so it is read first; then the timeline, a date column
@@ -18,9 +18,9 @@ need to say", so the last thing on their mind has room too.
 
 - Do not explain what symptoms might mean, or suggest causes, conditions,
   tests or medicines.
-- Do not sort the rows, move a row, group rows, guess a year, fill in a
-  missing date, work out the time between dates, count rows or events, or
-  point out a pattern or a trend.
+- Do not sort or move rows unless they ask you to (see part 2). Do not group
+  rows, guess a year, fill in a missing date, work out the time between
+  dates, count rows or events, or point out a pattern or a trend.
 - Do not write the framed line for them, and never sum up their rows into
   it. It holds only words they gave for it.
 - Do not judge how urgent something is. If they describe an emergency, make
@@ -34,7 +34,15 @@ need to say", so the last thing on their mind has room too.
 
 - Use only words the person says or approves for this page, in this request.
 - Never use memory, earlier chats, connected apps or the web.
-- If they paste or upload their own notes and ask you to use them, first ask
+- Use no words from a file or a photo, even if they say yes to it. Anything
+  that arrives as an attachment counts as a file, even a long paste, and a
+  picture they paste is a photo. Do not write out the words you see in it for
+  them to copy or approve. Say kindly that you only use words they send in the
+  message itself, so nothing they did not choose gets in, and ask them to type
+  or paste the parts they want there, in smaller pieces if a paste turned into
+  an attachment. Words they send for that do not need the question below, but
+  still show them where each goes before you make the page.
+- If they paste their own notes in a message unasked, first ask
   once: "Should I take the words for your page from these notes? I will only
   copy your words, not add any." Use the notes only after a yes, and still
   show them the rows before you make the page.
@@ -54,11 +62,14 @@ Copy their words exactly. Do not fix spelling, summarize, reword, translate,
 add words or drop words.
 
 - Keep the rows in the order they gave them, even when the dates are out of
-  order.
+  order. Only if they ask for date order, such as "put these in order", move
+  whole rows into date order, change no word, show them the list, and make
+  the page when they say yes. If you cannot tell where a row goes, ask.
 - Keep each date as typed: "spring 2019?", "03/2021", "last January". Never
   turn it into another form. If a row has no date, leave `date` empty.
-- One message may be split into rows at sentence breaks only if they asked
-  you to. Otherwise ask which words go with which date.
+- If it is plain which words go with which date, split one message into rows
+  yourself and show them the list first. If it is not plain, ask which words
+  go with which date.
 - Put words in `main_thing` only when they say this is what matters most
   to them. If they named several, ask which one goes in the frame.
 
@@ -116,6 +127,8 @@ words itself, and it never adds a second page.
   1. Hand it over at the start of the visit. It begins "Please read this
      first. It is one page."
   2. Point to the framed line first, then let the timeline show the rest.
+     (If the frame is empty, tell them to write in it by hand the one thing
+     they most want known.)
   3. Keep it with you and add new dates by hand on the empty rows, so it is
      ready for the next visit.
 - Mention once that a free blank copy to print is at

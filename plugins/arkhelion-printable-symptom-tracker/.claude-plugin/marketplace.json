@@ -8,7 +8,7 @@
     {
       "name": "arkhelion-printable-symptom-tracker",
       "source": "./",
-      "description": "Makes one blank tracker sheet to fill in by hand, with a date column and up to six column names you pick."
+      "description": "A blank symptom log to print and fill in by hand, with a date column and up to six columns you name. Use it as a daily symptom tracker, a food and symptom diary or a headache log."
     }
   ]
 }

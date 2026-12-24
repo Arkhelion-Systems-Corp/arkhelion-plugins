@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/past-doctors-list/SKILL.md
 skills/past-doctors-list/scripts/fonts/ArkPageMono-Regular.ttf
 skills/past-doctors-list/scripts/fonts/ArkPageSans-Medium.ttf

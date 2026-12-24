@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/doctor-questions/SKILL.md
 skills/doctor-questions/scripts/fonts/ArkPageMono-Regular.ttf
 skills/doctor-questions/scripts/fonts/ArkPageSans-Medium.ttf

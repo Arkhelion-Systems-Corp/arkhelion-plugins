@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/printable-symptom-tracker/SKILL.md
 skills/printable-symptom-tracker/scripts/fonts/ArkPageMono-Regular.ttf
 skills/printable-symptom-tracker/scripts/fonts/ArkPageSans-Medium.ttf

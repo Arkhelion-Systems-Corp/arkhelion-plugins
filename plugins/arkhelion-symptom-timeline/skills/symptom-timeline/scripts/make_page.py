@@ -71,7 +71,7 @@ FIELDS = (
 )
 FIELD_KEYS = tuple(f[0] for f in FIELDS)
 ICONS = {"main_thing": "target", "rows": "time", "something_else": "plus"}
-HINT = "In my own words, in the order I gave. Dates as I remember them."
+HINT = "In my own words. Dates as I remember them."
 COL_DATE = "WHEN"
 COL_WHAT = "WHAT HAPPENED"
 

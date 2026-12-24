@@ -8,7 +8,7 @@
     {
       "name": "arkhelion-symptom-timeline",
       "source": "./",
-      "description": "Puts the dates and words you give it onto one printable page, in the order you give them."
+      "description": "Your symptoms by date, on one printable page: a medical history timeline for a new doctor, a specialist or a second opinion. It keeps your dates and words as you give them, in your order."
     }
   ]
 }

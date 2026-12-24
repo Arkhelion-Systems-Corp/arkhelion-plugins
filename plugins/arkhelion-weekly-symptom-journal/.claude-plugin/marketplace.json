@@ -8,7 +8,7 @@
     {
       "name": "arkhelion-weekly-symptom-journal",
       "source": "./",
-      "description": "Puts the words you give it for each day of a week onto one printable page, with a blank space for any day you leave empty."
+      "description": "A one week symptom diary on one printable page. Give a few words about each day and it lays out all seven, with blank space for any day you skip. A simple health journal to look back on or show a doctor."
     }
   ]
 }

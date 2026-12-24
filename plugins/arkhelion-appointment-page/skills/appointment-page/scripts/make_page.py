@@ -128,7 +128,7 @@ PAIR = ("tried", "taking_now")   # short lists, drawn side by side
 MID = (LEFT + RIGHT) / 2.0 + 6     # where the second column starts
 
 
-def _pair(ops, y, boxes, blank):
+def _pair(ops, y, boxes, blank, item_gap=3):
     """'What I have tried' and 'What I take now' as two columns."""
     lows = []
     for key, left, right in ((PAIR[0], LEFT, MID - 18), (PAIR[1], MID, RIGHT)):
@@ -149,12 +149,12 @@ def _pair(ops, y, boxes, blank):
                         ops.append(("text", x - 12, cy, BODY, "•", "muted"))
                     ops.append(("text", x, cy, BODY, line))
                 if n < len(value) - 1:
-                    cy -= 3
+                    cy -= item_gap
         lows.append(cy)
     return min(lows)
 
 
-def layout(boxes, blank=None, gap=GAP, answers=True):
+def layout(boxes, blank=None, gap=GAP, answers=True, item_gap=3):
     """Return (drawing steps, lines over). blank maps an empty box to how
     many lines it gets to write on by hand; only this blank space ever
     changes to fit."""
@@ -185,7 +185,7 @@ def layout(boxes, blank=None, gap=GAP, answers=True):
             continue
 
         if key == PAIR[0]:
-            y = _pair(ops, y, boxes, blank)
+            y = _pair(ops, y, boxes, blank, item_gap)
             continue
 
         OP.section(ops, y, ICONS[key], head)
@@ -213,7 +213,7 @@ def layout(boxes, blank=None, gap=GAP, answers=True):
                 # A line under each question for the doctor's answer.
                 y = _blank(ops, y, 1)
             elif n < len(value):
-                y -= 3
+                y -= item_gap
     OP.page_foot(ops, TOOL)
     return ops, OP.lines_over(y)
 
@@ -222,6 +222,7 @@ def layout(boxes, blank=None, gap=GAP, answers=True):
 ROOM_ORDER = ("concerns", "questions", "main_thing", "changed", "something_else",
               "daily_life", "asking_for", "tried", "taking_now")
 MOST_BLANK = 4
+ITEM_GAPS = (3, 0)   # extra room between items in a list; closes up last
 
 
 GAPS = (27, 25, 23, 21, 19)   # space between sections, roomiest first
@@ -230,8 +231,9 @@ GAPS = (27, 25, 23, 21, 19)   # space between sections, roomiest first
 def _layout_fit(boxes):
     """Fit the page by giving up space in this order: room between sections,
     then answer lines under questions, then blank lines in empty boxes (the
-    main thing and "something else" always keep one). The person's own words
-    are never cut; if they still do not fit, the page is refused.
+    main thing and "something else" always keep one), then the small extra
+    room between items in a list. The person's own words are never cut; if
+    they still do not fit, the page is refused.
 
     When there is room to spare, it goes to empty boxes a line at a time,
     most useful box first."""
@@ -239,11 +241,12 @@ def _layout_fit(boxes):
     tries = []
     for answers in (True, False):
         for gap in GAPS:
-            tries.append(({k: 1 for k in empty}, gap, answers))
-    for gap in GAPS:
-        tries.append(({k: 1 if k == "something_else" else 0 for k in empty}, gap, False))
-    for blank, gap, answers in tries:
-        ops, over = layout(boxes, blank, gap, answers)
+            tries.append(({k: 1 for k in empty}, gap, answers, 3))
+    for item_gap in ITEM_GAPS:
+        for gap in GAPS:
+            tries.append(({k: 1 if k == "something_else" else 0 for k in empty}, gap, False, item_gap))
+    for blank, gap, answers, item_gap in tries:
+        ops, over = layout(boxes, blank, gap, answers, item_gap)
         if not over:
             break
     if over:
@@ -255,7 +258,7 @@ def _layout_fit(boxes):
             if blank[key] >= MOST_BLANK:
                 continue
             blank[key] += 1
-            trial = layout(boxes, blank, gap, answers)
+            trial = layout(boxes, blank, gap, answers, item_gap)
             if trial[1]:
                 blank[key] -= 1
                 continue

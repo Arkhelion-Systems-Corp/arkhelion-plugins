@@ -2,12 +2,13 @@
   "name": "arkhelion-past-doctors-list",
   "displayName": "Past Doctors List by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.1",
-  "description": "Puts the clinicians you give it, with who, when and a note in your words, onto one printable page in your order. Every box is optional. For adults 18 and over. Not medical advice.",
+  "version": "0.1.2",
+  "description": "Every doctor you have seen, on one printable page: who, when and a note in your own words, in your order. Keep it by you for medical history forms, a new specialist or a second opinion. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },
   "license": "MIT",
+  "homepage": "https://arkhelion.ai/tools/",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
   "keywords": ["doctors", "list", "printable page", "PDF", "medical history", "specialists", "second opinion", "chronic illness"]

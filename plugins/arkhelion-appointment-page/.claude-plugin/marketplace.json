@@ -8,7 +8,7 @@
     {
       "name": "arkhelion-appointment-page",
       "source": "./",
-      "description": "Puts the words you give it onto one printable page to bring to a doctor appointment."
+      "description": "Get ready for a doctor appointment. Give your symptoms, what changed and what you want to ask, and get one printable page for your doctor visit, in your own words. Good for a new doctor or a second opinion."
     }
   ]
 }

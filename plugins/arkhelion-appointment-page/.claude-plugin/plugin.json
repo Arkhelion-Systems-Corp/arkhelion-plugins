@@ -2,12 +2,13 @@
   "name": "arkhelion-appointment-page",
   "displayName": "Appointment Page by Arkhelion",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.1",
-  "description": "Puts the words you give it onto one printable page to bring to a doctor appointment. Every box is optional. For adults 18 and over. Not medical advice.",
+  "version": "0.1.2",
+  "description": "Get ready for a doctor appointment. Give your symptoms, what changed and what you want to ask, and get one printable page for your doctor visit, in your own words. Good for a new doctor or a second opinion. For adults 18 and over. Not medical advice.",
   "author": {
     "name": "Arkhelion"
   },
   "license": "MIT",
+  "homepage": "https://arkhelion.ai/tools/visit-page/",
   "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
   "supportUrl": "https://arkhelion.ai/support/",
   "keywords": ["appointment", "doctor visit", "printable page", "PDF", "doctor appointment", "patient", "health", "chronic illness"]

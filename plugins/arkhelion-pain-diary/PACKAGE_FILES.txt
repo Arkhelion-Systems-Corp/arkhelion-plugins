@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/pain-diary/SKILL.md
 skills/pain-diary/scripts/fonts/ArkPageMono-Regular.ttf
 skills/pain-diary/scripts/fonts/ArkPageSans-Medium.ttf

@@ -11,6 +11,8 @@ Made for adults, 18 and over.
 
 This skill lays out your own words. It does not judge or diagnose you.
 
+![A sample Symptom Timeline, made from made up words](assets/sample-page.webp)
+
 ## What the page holds
 
 The page starts with "Please read this first. It is one page." Then, in
@@ -27,7 +29,8 @@ Each date prints exactly as you typed it, so "spring 2019?" stays "spring
 2019?". A row with no date gets a line to write the date on. After your
 rows, empty rows fill the rest of the page to write on by hand.
 
-It never sorts the rows, never fills in a missing date, never works out the
+It never sorts the rows unless you ask for date order, and then Claude shows
+you the list first. It never fills in a missing date, never works out the
 time between dates, never counts anything and never draws a trend.
 
 If your words do not fit on one page, Claude tells you and asks what to
@@ -77,8 +80,8 @@ There are two separate parts. They work differently.
    the PDF, and keeps no logs or temporary files.
 
 The skill tells Claude to use only what you give it for this page: never
-earlier chats or memory. If you paste or upload your own notes, Claude
-asks first, then copies only your words from them.
+earlier chats, memory or uploaded files. If you paste your own notes,
+Claude asks first, then copies only your words from them.
 
 ## If the page does not come back
 

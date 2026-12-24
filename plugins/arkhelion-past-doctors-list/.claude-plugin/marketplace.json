@@ -8,7 +8,7 @@
     {
       "name": "arkhelion-past-doctors-list",
       "source": "./",
-      "description": "Puts the clinicians you give it, with who, when and a note, onto one printable page in your order."
+      "description": "Every doctor you have seen, on one printable page: who, when and a note in your own words, in your order. Keep it by you for medical history forms, a new specialist or a second opinion."
     }
   ]
 }

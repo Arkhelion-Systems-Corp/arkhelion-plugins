@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/weekly-symptom-journal/SKILL.md
 skills/weekly-symptom-journal/scripts/fonts/ArkPageMono-Regular.ttf
 skills/weekly-symptom-journal/scripts/fonts/ArkPageSans-Medium.ttf

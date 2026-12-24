@@ -47,7 +47,7 @@ _spec.loader.exec_module(OP)
 
 TITLE = "Pain Diary Page"
 FILE_STEM = "pain-diary"
-TOOL = "tools/diary-pages"  # the free blank copy of this page on arkhelion.ai
+TOOL = None  # no blank copy of this page on the site: the footer lists the free pages
 READ_FIRST = OP.READ_FIRST
 ATTRIBUTION = OP.ATTRIBUTION
 DISCLAIMER = OP.DISCLAIMER

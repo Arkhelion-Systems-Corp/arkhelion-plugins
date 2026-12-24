@@ -6,6 +6,7 @@
 LICENSE.txt
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/insurance-denial-appeal/SKILL.md
 skills/insurance-denial-appeal/scripts/fonts/ArkPageMono-Regular.ttf
 skills/insurance-denial-appeal/scripts/fonts/ArkPageSans-Medium.ttf

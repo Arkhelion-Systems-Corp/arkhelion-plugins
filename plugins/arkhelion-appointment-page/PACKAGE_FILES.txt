@@ -6,6 +6,7 @@
 LICENSE
 PACKAGE_FILES.txt
 README.md
+assets/sample-page.webp
 skills/appointment-page/SKILL.md
 skills/appointment-page/scripts/fonts/ArkPageMono-Regular.ttf
 skills/appointment-page/scripts/fonts/ArkPageSans-Medium.ttf
