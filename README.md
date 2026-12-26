@@ -38,6 +38,13 @@ Replace PLUGIN with a name from the table:
     claude plugin marketplace add arkhelion-systems-corp/arkhelion-plugins
     claude plugin install PLUGIN@arkhelion
 
+## The folders in store
+
+`store/` holds the same plugins as they appear in Claude's plugin
+directory: written instructions and an empty page, with no program
+inside. They are built from the folders in `plugins/`, so please suggest
+changes there.
+
 ## Your words stay yours
 
 No plugin keeps, logs or sends what you type. Details in PRIVACY.md.

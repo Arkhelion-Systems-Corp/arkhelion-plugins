@@ -1,0 +1,24 @@
+{
+  "name": "arkhelion-emergency-card",
+  "displayName": "Emergency Card by Arkhelion",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.2.0",
+  "description": "A medical emergency card for your wallet, 3 by 5 inches, to print, cut out and fold in half. It holds up to six short lines in your own words, with blank lines to add an emergency contact by hand. For adults 18 and over. Not medical advice.",
+  "author": {
+    "name": "Arkhelion"
+  },
+  "license": "MIT",
+  "homepage": "https://arkhelion.ai/tools/",
+  "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
+  "supportUrl": "https://arkhelion.ai/support/",
+  "keywords": [
+    "card",
+    "cut out",
+    "printable page",
+    "PDF",
+    "emergency card",
+    "ICE card",
+    "wallet card",
+    "fainting"
+  ]
+}

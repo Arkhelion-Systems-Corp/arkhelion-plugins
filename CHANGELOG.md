@@ -3,6 +3,12 @@
 All notable changes to these plugins are listed here, newest first.
 Versions follow semantic versioning (major.minor.patch).
 
+## Store edition 0.2.0
+
+- New `store/` folder: ten plugins for Claude's plugin directory, with no program inside. They count their versions by themselves, from 0.2.0. Claude fills in the page itself and gives you a PDF, or a page to open and print.
+- US Letter or A4.
+- Emergency Card: if a line asks people to wait before they call for help, Claude says to check it with your doctor before it makes the card, not after. It also says to fold the wallet card in half.
+
 ## 0.1.2
 
 - Appointment Page: a full visit, with every box filled, fits on one page more often. The space between list items closes up a little before a page is refused.
