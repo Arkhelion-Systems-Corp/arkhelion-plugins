@@ -1,0 +1,24 @@
+{
+  "name": "arkhelion-weekly-symptom-journal",
+  "displayName": "Weekly Symptom Journal by Arkhelion",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.2.0",
+  "description": "A one week symptom diary on one printable page. Give a few words about each day and it lays out all seven, with blank space for any day you skip. A simple health journal to look back on or show a doctor. For adults 18 and over. Not medical advice.",
+  "author": {
+    "name": "Arkhelion"
+  },
+  "license": "MIT",
+  "homepage": "https://arkhelion.ai/tools/diary-pages/",
+  "privacyPolicyUrl": "https://arkhelion.ai/privacy/#plugins",
+  "supportUrl": "https://arkhelion.ai/support/",
+  "keywords": [
+    "journal",
+    "week",
+    "printable page",
+    "PDF",
+    "symptom journal",
+    "weekly diary",
+    "health journal",
+    "chronic illness"
+  ]
+}

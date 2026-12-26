@@ -8,12 +8,18 @@ Short version: these plugins keep nothing and send nothing.
   earlier chats, memory or uploaded files. If you paste your own notes,
   it asks first.
 - **Stores:** nothing. No account, no log, no copy.
-- **Sends:** nothing. The page maker opens no network connection.
+- **Sends:** nothing. No plugin opens a network connection.
 - **Keeps:** nothing after the page is made.
 
-Each plugin has two short Python files that lay your words onto a PDF.
-It takes your words only through standard input, writes only the PDF,
-and leaves no temporary files. Each plugin's tests check this.
+The plugins come in two editions, with the same words and the same page:
+
+- **In `store/`, the edition in Claude's plugin directory.** It holds no
+  program at all, only written instructions and the empty page. Claude
+  fills the page in.
+- **In `plugins/`, the edition for Claude Code.** Each has two short
+  Python files that lay your words onto a PDF. They take your words only
+  through standard input, write only the PDF, and leave no temporary
+  files. Each plugin's tests check this.
 
 ## The part these plugins do not control
 
